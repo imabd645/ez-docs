@@ -5,6 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EZ Language — Official Documentation & Complete Language Specification</title>
   <meta name="description" content="Official comprehensive documentation, language specification, built-in classes, and complete API reference for the EZ Language — the modern scripting language for Windows with built-in GUI, SQLite, async/await, and single .exe bundler.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Abdullah Masood">
+  <meta name="keywords" content="EZ language, EZ programming language, EZ documentation, EZ language specification, EZ builtins, EZ standard library, EZ CLI, EZ SQLite, EZ GUI, EZ async, EZ FFI">
+  <meta name="theme-color" content="#0d0f14">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://docs.ez-lang.site/">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EZ Language Documentation">
+  <meta property="og:title" content="EZ Language — Official Documentation &amp; Complete Language Specification">
+  <meta property="og:description" content="Official documentation, language specification, built-in classes, standard library and complete API reference for the EZ programming language.">
+  <meta property="og:url" content="https://docs.ez-lang.site/">
+  <meta property="og:locale" content="en_US">
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="EZ Language — Official Documentation">
+  <meta name="twitter:description" content="Official documentation, language specification, built-in classes, standard library and complete API reference for the EZ programming language.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://docs.ez-lang.site/#website","url":"https://docs.ez-lang.site/","name":"EZ Language Documentation","description":"Official documentation, language specification, built-in classes, standard library and complete API reference for the EZ programming language.","inLanguage":"en","publisher":{"@id":"https://ez-lang.site/#person"}},{"@type":"TechArticle","@id":"https://docs.ez-lang.site/#article","headline":"EZ Language — Official Documentation & Complete Language Specification","description":"Official documentation, language specification, built-in classes, standard library and complete API reference for the EZ programming language.","url":"https://docs.ez-lang.site/","mainEntityOfPage":"https://docs.ez-lang.site/","inLanguage":"en","author":{"@id":"https://ez-lang.site/#person"},"publisher":{"@id":"https://ez-lang.site/#person"}},{"@type":"Person","@id":"https://ez-lang.site/#person","name":"Abdullah Masood","url":"https://ez-lang.site/creator.html","sameAs":["https://github.com/imabd645","https://iamabd.site"]},{"@type":"SoftwareApplication","@id":"https://ez-lang.site/#software","name":"EZ Programming Language","url":"https://ez-lang.site/","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","description":"A modern scripting language with a bytecode VM, native Windows GUI, SQLite, async/await and single-file .exe bundler.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","sameAs":["https://github.com/imabd645/EZ-language"]}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -323,6 +341,7 @@
     h1, h2, h3, h4 { font-family: var(--display); color: var(--text); letter-spacing: -0.02em; font-weight: 700; }
     h1 { font-size: 2.1rem; line-height: 1.25; margin-bottom: 14px; }
     h2 { font-size: 1.55rem; margin: 34px 0 14px; border-bottom: 1px solid var(--border-light); padding-bottom: 8px; }
+    h2.section-title { font-size: 2.1rem; line-height: 1.25; margin: 0 0 14px; border-bottom: none; padding-bottom: 0; }
     h3 { font-size: 1.2rem; margin: 24px 0 10px; color: var(--text); }
     h4 { font-size: 1.05rem; margin: 16px 0 8px; color: var(--accent); }
     p { margin-bottom: 14px; color: var(--text-2); line-height: 1.7; }
@@ -565,6 +584,7 @@
       .search-btn { min-width: 120px; }
     }
   </style>
+  <noscript><style>.doc-section{display:block !important;}</style></noscript>
 </head>
 <body>
   <div id="progressBar"></div>
@@ -583,6 +603,8 @@
         <a href="#builtin-classes" class="nav-link" onclick="selectClassTab('file')">Classes</a>
         <a href="#builtins-math" class="nav-link" onclick="switchSection('builtins-math')">Builtins</a>
         <a href="#stdlib-sqlite" class="nav-link" onclick="switchSection('stdlib-sqlite')">Standard Lib</a>
+        <a href="https://ez-lang.site/" class="nav-link">Website</a>
+        <a href="https://packages.ez-lang.site/" class="nav-link">Packages</a>
       </nav>
 
       <div class="nav-actions">
@@ -829,7 +851,7 @@ g = Greeter(<span class="str">"Welcome"</span>)
       <!-- ═══════════════ SECTION 2: INSTALLATION ═══════════════ -->
       <section class="doc-section" id="sec-installation">
         <div class="op-rail"><span class="op">0x01 OP_SYS</span><span class="op-addr">SETUP_AND_CLI</span></div>
-        <h1>Installation & CLI Command Reference</h1>
+        <h2 class="section-title">Installation & CLI Command Reference</h2>
         <p>EZ distributes as a self-contained 64-bit binary (<code>ez.exe</code>) with built-in runtime, package manager, and PE executable bundler.</p>
         
         <h2>1. Basic Execution & Script Runner</h2>
@@ -914,7 +936,7 @@ ez doctor</code></pre>
       <!-- ═══════════════ SECTION 2A: NUMBERS & BITWISE ═══════════════ -->
       <section class="doc-section" id="sec-types-numbers">
         <div class="op-rail"><span class="op">0x02 OP_NUM</span><span class="op-addr">NUMERIC_SYSTEM</span></div>
-        <h1>Numbers & Bitwise Operations</h1>
+        <h2 class="section-title">Numbers & Bitwise Operations</h2>
         <p>In EZ, all numeric values are represented using <strong>IEEE-754 64-bit double precision floating point numbers</strong> with transparent internal integer optimization. Numbers support decimal, hexadecimal (<code>0x</code>), binary (<code>0b</code>), and scientific exponential notation.</p>
 
         <h2>1. Numeric Literals & Formats</h2>
@@ -1015,7 +1037,7 @@ out num(<span class="str">"42.5"</span>)   <span class="cmt"># 42.5</span></code
       <!-- ═══════════════ SECTION 2B: STRINGS & INTERPOLATION ═══════════════ -->
       <section class="doc-section" id="sec-types-strings">
         <div class="op-rail"><span class="op">0x03 OP_STR</span><span class="op-addr">STRING_PROCESSING</span></div>
-        <h1>Strings & String Interpolation</h1>
+        <h2 class="section-title">Strings & String Interpolation</h2>
         <p>Strings in EZ are immutable, UTF-8 encoded sequences of characters. EZ provides rich string literals including single quotes <code>'...'</code>, double quotes <code>"..."</code>, multiline triple quotes <code>"""..."""</code>, and backtick template string interpolation <code>`...{expr}...`</code>.</p>
 
         <h2>1. String Literals & Template Interpolation</h2>
@@ -1102,7 +1124,7 @@ out join([<span class="str">"a"</span>, <span class="str">"b"</span>], <span cla
       <!-- ═══════════════ SECTION 2C: BOOLEANS, NIL & TUPLES ═══════════════ -->
       <section class="doc-section" id="sec-types-booleans-nil">
         <div class="op-rail"><span class="op">0x04 OP_BOOL</span><span class="op-addr">BOOLEANS_NIL_TUPLES</span></div>
-        <h1>Booleans, Nil & Tuples</h1>
+        <h2 class="section-title">Booleans, Nil & Tuples</h2>
         <p>EZ features dedicated primitive types for boolean logic, absence of value (<code>nil</code>), and multi-value grouping tuples with unpacking destructuring.</p>
 
         <h2>1. Booleans & English Synonyms (true/false, yes/no)</h2>
@@ -1182,7 +1204,7 @@ out `Status: {status}, Code: {code}, Message: {message}`</code></pre>
       <!-- ═══════════════ SECTION 2D: ARRAYS & LIST OPERATIONS ═══════════════ -->
       <section class="doc-section" id="sec-collections-arrays">
         <div class="op-rail"><span class="op">0x05 OP_ARR</span><span class="op-addr">ARRAY_OPERATIONS</span></div>
-        <h1>Arrays & List Operations</h1>
+        <h2 class="section-title">Arrays & List Operations</h2>
         <p>Arrays in EZ are dynamic, auto-resizing, heterogeneous lists that can hold any mix of primitives, models, closures, and nested arrays. Array memory is automatically managed by EZ's cycle-detecting garbage collector.</p>
 
         <h2>1. Array Creation, Indexing & Slicing</h2>
@@ -1255,7 +1277,7 @@ out `Sum of numbers 1-10: {sumOfAll}` <span class="cmt"># 55</span></code></pre>
       <!-- ═══════════════ SECTION 2E: DICTIONARIES & HASH MAPS ═══════════════ -->
       <section class="doc-section" id="sec-collections-dicts">
         <div class="op-rail"><span class="op">0x06 OP_DICT</span><span class="op-addr">DICTIONARY_MAPS</span></div>
-        <h1>Dictionaries & Hash Maps</h1>
+        <h2 class="section-title">Dictionaries & Hash Maps</h2>
         <p>Dictionaries in EZ are high-performance key-value hash maps. Keys can be strings, numbers, or booleans, and values can be any EZ object. EZ provides both index bracket notation <code>dict["key"]</code> and property dot notation <code>dict.key</code> for clear and ergonomic access.</p>
 
         <h2>1. Dictionary Creation & Access</h2>
@@ -1321,7 +1343,7 @@ out `Removed timeout: {removedVal}`</code></pre>
       <!-- ═══════════════ SECTION 5: KEYWORDS ═══════════════ -->
       <section class="doc-section" id="sec-keywords">
         <div class="op-rail"><span class="op">0x04 OP_KW</span><span class="op-addr">KEYWORD_CATALOG</span></div>
-        <h1>All 46 Keywords in EZ</h1>
+        <h2 class="section-title">All 46 Keywords in EZ</h2>
         <p>Every reserved keyword in the EZ language:</p>
 
         <div class="table-wrap">
@@ -1380,7 +1402,7 @@ out `Removed timeout: {removedVal}`</code></pre>
       <!-- ═══════════════ SECTION 6: OPERATORS ═══════════════ -->
       <section class="doc-section" id="sec-operators">
         <div class="op-rail"><span class="op">0x05 OP_EXPR</span><span class="op-addr">OPERATOR_PRECEDENCE</span></div>
-        <h1>Operators & Precedence</h1>
+        <h2 class="section-title">Operators & Precedence</h2>
 
         <div class="table-wrap">
           <table>
@@ -1426,7 +1448,7 @@ out 2 ** 3 + 1 <span class="cmt"># 9 (** binds tighter than +)</span></code></pr
       <!-- ═══════════════ SECTION 7: CONDITIONALS ═══════════════ -->
       <section class="doc-section" id="sec-conditionals">
         <div class="op-rail"><span class="op">0x06 OP_JUMP</span><span class="op-addr">CONDITIONALS_BRANCHING</span></div>
-        <h1>Conditionals: when, other when & other</h1>
+        <h2 class="section-title">Conditionals: when, other when & other</h2>
         <p>EZ provides expressive conditional branching through <code>when</code>, <code>other when</code>, and <code>other</code>. It supports both sequential independent checks and mutually exclusive decision ladders.</p>
 
         <h2>1. Sequential <code>when</code> (Chain of Independent <code>if</code>s)</h2>
@@ -1489,7 +1511,7 @@ out displayName  <span class="cmt"># "Guest User"</span></code></pre>
       <!-- ═══════════════ SECTION 8: PATTERN MATCHING ═══════════════ -->
       <section class="doc-section" id="sec-match">
         <div class="op-rail"><span class="op">0x07 OP_MATCH</span><span class="op-addr">PATTERN_MATCHING</span></div>
-        <h1>Pattern Matching (<code>match</code>)</h1>
+        <h2 class="section-title">Pattern Matching (<code>match</code>)</h2>
         <p>EZ features powerful first-class pattern matching using the <code>match</code> statement. Unlike traditional C-style <code>switch</code> statements that only compare scalar integers, EZ pattern matching supports <strong>literal values</strong>, <strong>runtime expressions</strong>, <strong>built-in primitive type discrimination</strong>, and <strong>OOP model instance/subclass polymorphism</strong> with zero fallthrough.</p>
 
         <h2>1. Syntax & Core Mechanics</h2>
@@ -1639,7 +1661,7 @@ out `Final Computed State: {state}` <span class="cmt"># 15</span></code></pre>
       <!-- ═══════════════ SECTION 9: LOOPS & ITERATION ═══════════════ -->
       <section class="doc-section" id="sec-loops">
         <div class="op-rail"><span class="op">0x08 OP_LOOP</span><span class="op-addr">LOOPS_AND_ITERATION</span></div>
-        <h1>Loops & Iteration</h1>
+        <h2 class="section-title">Loops & Iteration</h2>
         <p>EZ provides three distinct looping constructs: <code>while</code>, <code>repeat...to...step</code>, and <code>get...in</code>, along with <code>escape</code> (break) and <code>skip</code> (continue) loop control keywords.</p>
 
         <h2>1. <code>while</code> Condition-Controlled Loops</h2>
@@ -1728,7 +1750,7 @@ items = [<span class="str">"alpha"</span>, <span class="str">"beta"</span>, <spa
       <!-- ═══════════════ SECTION 10: FUNCTIONS ═══════════════ -->
       <section class="doc-section" id="sec-functions">
         <div class="op-rail"><span class="op">0x09 OP_CALL</span><span class="op-addr">TASKS_AND_LAMBDAS</span></div>
-        <h1>Functions, Lambdas & Closures</h1>
+        <h2 class="section-title">Functions, Lambdas & Closures</h2>
         <p>Functions in EZ are first-class citizens declared with the <code>task</code> keyword. EZ supports named tasks, default argument evaluation, variadic parameter lists, single-line arrow lambdas, multiline block lambdas, lexical upvalue closures, higher-order collection combinators, and automatic tail-call optimization (TCO).</p>
 
         <h2>1. Named Tasks & Return Values (<code>task</code> & <code>give</code>)</h2>
@@ -1933,7 +1955,7 @@ out `Factorial(10): {factorialTail(10)}`  <span class="cmt"># 3628800</span></co
       <!-- ═══════════════ SECTION 11A: OOP MODELS ═══════════════ -->
       <section class="doc-section" id="sec-oop-models">
         <div class="op-rail"><span class="op">0x0A OP_MODEL</span><span class="op-addr">MODELS_AND_INIT</span></div>
-        <h1>OOP: Models & Constructors</h1>
+        <h2 class="section-title">OOP: Models & Constructors</h2>
         <p>In EZ, classes are defined using the <code>model</code> keyword. The constructor is named <code>init</code>, and instance properties are initialized on the implicit <code>self</code> reference.</p>
 
         <div class="code-box">
@@ -1990,7 +2012,7 @@ out cfg.port  <span class="cmt"># 8080 (resolved via __getattr__)</span></code><
       <!-- ═══════════════ SECTION 11B: OOP INHERITANCE ═══════════════ -->
       <section class="doc-section" id="sec-oop-inheritance">
         <div class="op-rail"><span class="op">0x0B OP_EXT</span><span class="op-addr">INHERITANCE_AND_SUPER</span></div>
-        <h1>OOP: Inheritance & Polymorphism</h1>
+        <h2 class="section-title">OOP: Inheritance & Polymorphism</h2>
         <p>Models support single inheritance via the <code>extends</code> keyword. Subclasses can call parent constructors and methods via <code>super.init(...)</code> and <code>super.method(...)</code>.</p>
 
         <div class="code-box">
@@ -2033,7 +2055,7 @@ pets = [Dog(<span class="str">"Buddy"</span>, <span class="str">"Golden Retrieve
       <!-- ═══════════════ SECTION 9C: OOP VISIBILITY ═══════════════ -->
       <section class="doc-section" id="sec-oop-visibility">
         <div class="op-rail"><span class="op">0x0A OP_VIS</span><span class="op-addr">MEMBER_VISIBILITY</span></div>
-        <h1>OOP: Member Visibility & Static Members</h1>
+        <h2 class="section-title">OOP: Member Visibility & Static Members</h2>
         <p>EZ supports explicit member encapsulation with <code>hidden</code> (private) and <code>shown</code> (public), as well as <code>static</code> methods and properties bound directly to the class model.</p>
 
         <div class="code-box">
@@ -2076,7 +2098,7 @@ out v.unlock("secret_key_123")    <span class="cmt"># true</span></code></pre>
       <!-- ═══════════════ SECTION 9D: OOP GENERICS ═══════════════ -->
       <section class="doc-section" id="sec-oop-generics">
         <div class="op-rail"><span class="op">0x0B OP_GEN</span><span class="op-addr">GENERIC_MODELS</span></div>
-        <h1>OOP: Generic Models [T]</h1>
+        <h2 class="section-title">OOP: Generic Models [T]</h2>
         <p>EZ models support compile-time generic type parameter annotations: <code>model Container[T]</code>.</p>
 
         <div class="code-box">
@@ -2112,7 +2134,7 @@ out `{p.key} = {p.val}`</code></pre>
       <!-- ═══════════════ SECTION 9E: OOP REFLECTION ═══════════════ -->
       <section class="doc-section" id="sec-oop-reflection">
         <div class="op-rail"><span class="op">0x0C OP_REFL</span><span class="op-addr">OBJECT_INTROSPECTION</span></div>
-        <h1>OOP: Dynamic Reflection & Introspection</h1>
+        <h2 class="section-title">OOP: Dynamic Reflection & Introspection</h2>
         <p>EZ provides built-in native functions to dynamically inspect, read, and write object properties at runtime.</p>
 
         <div class="code-box">
@@ -2163,7 +2185,7 @@ out type(u) <span class="cmt"># "User"</span></code></pre>
       <!-- ═══════════════ SECTION 9F: OOP OPERATOR OVERLOADING ═══════════════ -->
       <section class="doc-section" id="sec-oop-operator-overloading">
         <div class="op-rail"><span class="op">0x0C2 OP_OVERLOAD</span><span class="op-addr">OPERATOR_DISPATCH</span></div>
-        <h1>OOP: Operator Overloading & Magic Methods</h1>
+        <h2 class="section-title">OOP: Operator Overloading & Magic Methods</h2>
         <p>EZ provides first-class native support for <strong>operator overloading</strong> and <strong>magic dunder methods</strong>. Inside any <code>model</code> declaration, you can define methods whose names are operator tokens (such as <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>) or special lifecycle hooks like <code>neg</code>, <code>toString</code>, and <code>__call__</code>.</p>
 
         <h2>1. Supported Operator Tokens & Methods</h2>
@@ -2292,7 +2314,7 @@ out res2 <span class="cmt"># 35</span></code></pre>
       <!-- ═══════════════ SECTION 10: STRUCTS ═══════════════ -->
       <section class="doc-section" id="sec-structs">
         <div class="op-rail"><span class="op">0x0D OP_STRUCT</span><span class="op-addr">STRUCT_DECLARATION</span></div>
-        <h1>Structs (Typed Memory Structures)</h1>
+        <h2 class="section-title">Structs (Typed Memory Structures)</h2>
         <p>Structs in EZ are declared with <code>struct Name { ... }</code> and instantiated using <code>new Name(...)</code>. Fields support default values and automatic type zero-initialization.</p>
 
         <div class="code-box">
@@ -2346,7 +2368,7 @@ out `Origin: ({box.origin.x}, {box.origin.y}), Area: {area(box)}`</code></pre>
       <!-- ═══════════════ SECTION 11: ENUMS ═══════════════ -->
       <section class="doc-section" id="sec-enums">
         <div class="op-rail"><span class="op">0x0E OP_ENUM</span><span class="op-addr">ENUM_DECLARATION</span></div>
-        <h1>Enums (Enumerations)</h1>
+        <h2 class="section-title">Enums (Enumerations)</h2>
         <p>Enums desugar into static constants on a model. Values auto-number from 0, support explicit integer assignments, and re-seed counters cleanly.</p>
 
         <div class="code-box">
@@ -2405,7 +2427,7 @@ out (mask &amp; Perm.WRITE) != 0 <span class="cmt"># true</span></code></pre>
       <!-- ═══════════════ SECTION 12: INTERFACES ═══════════════ -->
       <section class="doc-section" id="sec-interfaces">
         <div class="op-rail"><span class="op">0x0F OP_IFACE</span><span class="op-addr">INTERFACE_CONTRACTS</span></div>
-        <h1>Interfaces & Behavioral Contracts</h1>
+        <h2 class="section-title">Interfaces & Behavioral Contracts</h2>
         <p>EZ provides native <code>interface</code> definitions to enforce formal structural contracts on OOP models. An interface declares method prototypes that implementing models must satisfy. A single model can implement multiple interfaces simultaneously via the <code>implements</code> keyword.</p>
 
         <h2>1. Interface Declaration & Syntax</h2>
@@ -2502,7 +2524,7 @@ checkout(PayPalGateway(), 19.50)</code></pre>
       <!-- ═══════════════ SECTION 13: CONTRACTS ═══════════════ -->
       <section class="doc-section" id="sec-contracts">
         <div class="op-rail"><span class="op">0x10 OP_DBC</span><span class="op-addr">DESIGN_BY_CONTRACT</span></div>
-        <h1>Design by Contract (requires & ensures)</h1>
+        <h2 class="section-title">Design by Contract (requires & ensures)</h2>
         <p>EZ features first-class <strong>Design by Contract (DbC)</strong> keywords built directly into the grammar and bytecode virtual machine. Contracts enforce runtime invariants, preconditions, and postconditions with zero boilerplate.</p>
 
         <h2>1. Preconditions with <code>requires</code></h2>
@@ -2575,7 +2597,7 @@ ez.exe --no-contracts app.ez</code></pre>
       <!-- ═══════════════ SECTION 14: CUSTOM DECORATORS ═══════════════ -->
       <section class="doc-section" id="sec-decorators">
         <div class="op-rail"><span class="op">0x11 OP_DECOR</span><span class="op-addr">DECORATORS_SYSTEM</span></div>
-        <h1>Custom Decorators (@decorator)</h1>
+        <h2 class="section-title">Custom Decorators (@decorator)</h2>
         <p>Decorators in EZ are powerful metaprogramming constructs that allow you to wrap, intercept, modify, or enhance the behavior of tasks, model methods, and classes cleanly at declaration time using the <code>@decoratorName</code> syntax.</p>
 
         <h2>1. How Decorators Work in EZ</h2>
@@ -2792,7 +2814,7 @@ out `Reverted Title: {doc.title}` <span class="cmt"># "Draft 1"</span>
       <!-- ═══════════════ SECTION 14B: CONCURRENCY ASYNC / AWAIT ═══════════════ -->
       <section class="doc-section" id="sec-concurrency-async">
         <div class="op-rail"><span class="op">0x11B OP_ASYNC</span><span class="op-addr">ASYNC_AWAIT_FUTURES</span></div>
-        <h1>Concurrency: Async / Await, Futures & EventLoop</h1>
+        <h2 class="section-title">Concurrency: Async / Await, Futures & EventLoop</h2>
         <p>EZ features high-performance asynchronous programming powered by an internal <code>libuv</code> event loop and lightweight Future handles. Async tasks run concurrently in worker threads without blocking the main program thread.</p>
 
         <h2>1. Declaring and Awaiting Async Tasks</h2>
@@ -2882,7 +2904,7 @@ out "Fastest DB response: " + fastest <span class="cmt"># "Replica-DB: OK"</span
       <!-- ═══════════════ SECTION 14C: CONCURRENCY THREADS & WORKERS ═══════════════ -->
       <section class="doc-section" id="sec-concurrency-threads">
         <div class="op-rail"><span class="op">0x11C OP_SPAWN</span><span class="op-addr">THREAD_CONCURRENCY</span></div>
-        <h1>Concurrency: Threads, Workers, Mutex & Channels</h1>
+        <h2 class="section-title">Concurrency: Threads, Workers, Mutex & Channels</h2>
         <p>For CPU-bound workloads and parallel execution, EZ provides real operating system thread spawning via <code>spawn()</code>, thread synchronization via recursive <code>mutex()</code> and RAII <code>lock()</code>, lock-free 64-bit integer atomics via <code>Atomic</code>, and Communicating Sequential Processes (CSP) message queues via <code>Channel</code>.</p>
 
         <h2>1. Worker Thread Spawning (<code>spawn</code>)</h2>
@@ -3055,7 +3077,7 @@ out `All jobs completed. Aggregated sum: {resultsSum.get()}`</code></pre>
       <!-- ═══════════════ SECTION 14D: TESTING FRAMEWORK & RUNNER ═══════════════ -->
       <section class="doc-section" id="sec-testing-framework">
         <div class="op-rail"><span class="op">0x11D OP_TEST_RUNNER</span><span class="op-addr">NATIVE_TEST_FRAMEWORK</span></div>
-        <h1>Native Test Keyword & Built-in Test Runner</h1>
+        <h2 class="section-title">Native Test Keyword & Built-in Test Runner</h2>
         <p>EZ features a built-in native <code>test "name" { ... }</code> language syntax and dedicated CLI test runner for writing unit tests, regression tests, and integration test suites without external dependencies.</p>
 
         <h2>1. The Native <code>test</code> Statement & <code>assert()</code></h2>
@@ -3130,7 +3152,7 @@ $ ez test my_tests.ez --watch</code></pre>
       <!-- ═══════════════ SECTION 15: BUILT-IN CLASSES (ACCORDION EXPLORER) ═══════════════ -->
       <section class="doc-section" id="sec-builtin-classes">
         <div class="op-rail"><span class="op">0x12 OP_CLASSES</span><span class="op-addr">NATIVE_CLASSES_VIEW</span></div>
-        <h1>Built-in Standard Library Classes (8)</h1>
+        <h2 class="section-title">Built-in Standard Library Classes (8)</h2>
         <p>EZ includes 8 comprehensive, native object-oriented classes as part of its core standard library. Each class provides full OOP method dispatch, property encapsulation, and error handling.</p>
 
         <div class="class-tabs">
@@ -3567,7 +3589,7 @@ wait(100)</code></pre>
       <!-- ═══════════════ SECTION 16: ERROR HANDLING & TRY/CATCH ═══════════════ -->
       <section class="doc-section" id="sec-error-handling">
         <div class="op-rail"><span class="op">0x13 OP_TRY</span><span class="op-addr">TRY_CATCH_FINALLY</span></div>
-        <h1>Try, Catch & Finally Error Handling</h1>
+        <h2 class="section-title">Try, Catch & Finally Error Handling</h2>
         <p>EZ provides robust structured exception handling using <code>try</code>, <code>catch</code>, and <code>finally</code> blocks. The virtual machine supports polymorphic typed catch filtering, re-throwing exceptions, and guaranteed resource deallocation in <code>finally</code> blocks.</p>
 
         <h2>1. Syntax & Protected Execution Blocks</h2>
@@ -3688,7 +3710,7 @@ out `4. Received: {res}`
       <!-- ═══════════════ SECTION 17: CUSTOM EXCEPTION CLASSES ═══════════════ -->
       <section class="doc-section" id="sec-custom-exceptions">
         <div class="op-rail"><span class="op">0x14 OP_CUSTERR</span><span class="op-addr">CUSTOM_EXCEPTIONS</span></div>
-        <h1>Creating Custom Error Classes (extends Exception)</h1>
+        <h2 class="section-title">Creating Custom Error Classes (extends Exception)</h2>
         <p>In EZ, you can define your own domain-specific exception classes by inheriting from <code>Exception</code> (or any child error class). Custom error instances carry a <code>message</code> property and can be caught precisely in typed <code>catch (CustomErr e)</code> blocks.</p>
 
         <div class="code-box">
@@ -3731,7 +3753,7 @@ out `4. Received: {res}`
       <!-- ═══════════════ SECTION 18: ALL 21 NATIVE ERROR CLASSES ═══════════════ -->
       <section class="doc-section" id="sec-exception-classes">
         <div class="op-rail"><span class="op">0x15 OP_ERRHIER</span><span class="op-addr">EXCEPTION_HIERARCHY</span></div>
-        <h1>All 21 Native Exception Classes</h1>
+        <h2 class="section-title">All 21 Native Exception Classes</h2>
         <p>Every native exception class built into the EZ runtime:</p>
 
         <div class="table-wrap">
@@ -3767,7 +3789,7 @@ out `4. Received: {res}`
       <!-- ═══════════════ SECTION 19: MATH BUILTINS ═══════════════ -->
       <section class="doc-section" id="sec-builtins-math">
         <div class="op-rail"><span class="op">0x16 OP_MATH</span><span class="op-addr">MATH_BUILTINS</span></div>
-        <h1>Math Built-in Functions</h1>
+        <h2 class="section-title">Math Built-in Functions</h2>
         <p>Native mathematical operations built into EZ:</p>
 
         <div class="builtin-entry-card">
@@ -3868,7 +3890,7 @@ out rad_to_deg(1.57) <span class="cmt"># ~90.0</span></code></pre>
       <!-- ═══════════════ SECTION 20: STRING & REGEX BUILTINS ═══════════════ -->
       <section class="doc-section" id="sec-builtins-string">
         <div class="op-rail"><span class="op">0x17 OP_STR</span><span class="op-addr">STRING_REGEX_BUILTINS</span></div>
-        <h1>String & Regex Built-in Functions</h1>
+        <h2 class="section-title">String & Regex Built-in Functions</h2>
         <p>Native string processing, binary encoding, and regular expression operations:</p>
 
         <div class="builtin-entry-card">
@@ -4010,7 +4032,7 @@ out repeatStr(<span class="str">"ha"</span>, 3)     <span class="cmt"># "hahaha"
       <!-- ═══════════════ SECTION 21: DATA & COLLECTIONS BUILTINS ═══════════════ -->
       <section class="doc-section" id="sec-builtins-data">
         <div class="op-rail"><span class="op">0x18 OP_DATA</span><span class="op-addr">COLLECTIONS_BUILTINS</span></div>
-        <h1>Data & Collections Built-in Functions</h1>
+        <h2 class="section-title">Data & Collections Built-in Functions</h2>
         <p>Native data structure manipulation builtins:</p>
 
         <div class="builtin-entry-card">
@@ -4226,7 +4248,7 @@ out type([])     <span class="cmt"># "array"</span></code></pre>
       <!-- ═══════════════ SECTION 22: I/O & FILE BUILTINS ═══════════════ -->
       <section class="doc-section" id="sec-builtins-io">
         <div class="op-rail"><span class="op">0x19 OP_IO</span><span class="op-addr">IO_AND_FILES</span></div>
-        <h1>I/O & File Built-in Functions</h1>
+        <h2 class="section-title">I/O & File Built-in Functions</h2>
         <p>File system and stream operations built into EZ:</p>
 
         <div class="builtin-entry-card">
@@ -4289,7 +4311,7 @@ out `File size: {round(sizeInBytes / 1024)} KB`</code></pre>
       <!-- ═══════════════ SECTION 22B: TERMINAL & TUI BUILTINS ═══════════════ -->
       <section class="doc-section" id="sec-builtins-console-tui">
         <div class="op-rail"><span class="op">0x19B OP_TUI</span><span class="op-addr">TERMINAL_AND_TUI</span></div>
-        <h1>Terminal & TUI Built-in Functions</h1>
+        <h2 class="section-title">Terminal & TUI Built-in Functions</h2>
         <p>EZ provides high-performance, low-level terminal and console manipulation builtins. These functions enable building rich text-based user interfaces (TUIs), interactive dashboards, animated progress bars, games, and cursor-controlled terminal applications on Windows and ANSI-compliant terminals.</p>
 
         <h2>1. Color Attributes & 16-Color Palette Table</h2>
@@ -4427,7 +4449,7 @@ out "Monitoring session finished cleanly."</code></pre>
       <!-- ═══════════════ SECTION 23: OS & PROCESS BUILTINS ═══════════════ -->
       <section class="doc-section" id="sec-builtins-os">
         <div class="op-rail"><span class="op">0x1A OP_SYS</span><span class="op-addr">OS_AND_PROCESS</span></div>
-        <h1>OS, Process & Concurrency Built-in Functions</h1>
+        <h2 class="section-title">OS, Process & Concurrency Built-in Functions</h2>
         <p>Core platform, datetime, timer, garbage-collector, and threading builtins:</p>
 
         <div class="builtin-entry-card">
@@ -4523,7 +4545,7 @@ gc_set_thresholds(4000, 20000)</code></pre>
       <!-- ═══════════════ SECTION 24: NETWORKING BUILTINS ═══════════════ -->
       <section class="doc-section" id="sec-builtins-net">
         <div class="op-rail"><span class="op">0x1B OP_NET</span><span class="op-addr">NETWORK_BUILTINS</span></div>
-        <h1>Networking & HTTP Built-in Functions</h1>
+        <h2 class="section-title">Networking & HTTP Built-in Functions</h2>
         <p>HTTP and URL operations built into EZ:</p>
 
         <div class="builtin-entry-card">
@@ -4620,7 +4642,7 @@ out decoded <span class="cmt"># "query=hello world & co=true"</span></code></pre
       <!-- ═══════════════ SECTION 25: BUFFER BUILTINS ═══════════════ -->
       <section class="doc-section" id="sec-builtins-buffer">
         <div class="op-rail"><span class="op">0x1C OP_BUF</span><span class="op-addr">BUFFER_BUILTINS</span></div>
-        <h1>Binary Buffers Built-in Functions</h1>
+        <h2 class="section-title">Binary Buffers Built-in Functions</h2>
         <p>Raw memory buffer operations built into EZ:</p>
 
         <div class="builtin-entry-card">
@@ -4671,7 +4693,7 @@ out buf_to_str(cloneBuf) <span class="cmt"># "Test"</span></code></pre>
       <!-- ═══════════════ SECTION 26: C FFI BUILTINS ═══════════════ -->
       <section class="doc-section" id="sec-builtins-ffi">
         <div class="op-rail"><span class="op">0x1D OP_FFI</span><span class="op-addr">C_FOREIGN_FUNCTION_INTERFACE</span></div>
-        <h1>C FFI & Low-Level Memory Functions (Complete Catalog)</h1>
+        <h2 class="section-title">C FFI & Low-Level Memory Functions (Complete Catalog)</h2>
         <p>EZ includes a comprehensive, production-grade <strong>C Foreign Function Interface (FFI)</strong> subsystem. It provides direct access to C dynamic libraries, raw heap memory, opaque pointer handles, typed fixed-width pointer read/writes, C struct packing with alignment, native callback trampolines, and hardware memory fault protection.</p>
 
         <h2>0. Modern Namespaced FFI API (<code>FFI.*</code>)</h2>
@@ -4853,7 +4875,7 @@ os_ffi_free_callback(cbPtr)</code></pre>
       <!-- ═══════════════ SECTION 27: STDLIB SQLITE ═══════════════ -->
       <section class="doc-section" id="sec-stdlib-sqlite">
         <div class="op-rail"><span class="op">0x1E OP_SQL</span><span class="op-addr">SQLITE_PACKAGE</span></div>
-        <h1>use "sqlite" (Embedded SQLite3 Database)</h1>
+        <h2 class="section-title">use "sqlite" (Embedded SQLite3 Database)</h2>
         <p>Full-featured SQLite3 database driver with prepared statements, parameter binding, transactions, WAL mode, and schema migrations. Full package documentation: <a href="https://packages.ez-lang.site/packages/sqlite" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">packages.ez-lang.site/packages/sqlite</a></p>
         <div class="table-wrap">
           <table>
@@ -4894,7 +4916,7 @@ db.close()</code></pre>
       <!-- ═══════════════ SECTION 28: STDLIB CRYPTO ═══════════════ -->
       <section class="doc-section" id="sec-stdlib-crypto">
         <div class="op-rail"><span class="op">0x1F OP_CRYPTO</span><span class="op-addr">CRYPTO_PACKAGE</span></div>
-        <h1>use "crypto" (Hashes, HMAC, AES &amp; CSPRNG)</h1>
+        <h2 class="section-title">use "crypto" (Hashes, HMAC, AES &amp; CSPRNG)</h2>
         <p>Cryptographic hashing, HMAC, PBKDF2 key derivation, AES/RC4 encryption, Base64/Hex encoding, and CSPRNG tokens. Full package documentation: <a href="https://packages.ez-lang.site/packages/crypto" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">packages.ez-lang.site/packages/crypto</a></p>
         <div class="table-wrap">
           <table>
@@ -4925,7 +4947,7 @@ out `Token: {tok}, UUID: {id}`</code></pre>
       <!-- ═══════════════ SECTION 29: STDLIB FS ═══════════════ -->
       <section class="doc-section" id="sec-stdlib-fs">
         <div class="op-rail"><span class="op">0x20 OP_FS</span><span class="op-addr">FS_PACKAGE</span></div>
-        <h1>use "fs" (Advanced File System Library)</h1>
+        <h2 class="section-title">use "fs" (Advanced File System Library)</h2>
         <p>Directory management, file metadata, copying, moving, and recursive removal. Full package documentation: <a href="https://packages.ez-lang.site/packages/fs" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">packages.ez-lang.site/packages/fs</a></p>
         <div class="table-wrap">
           <table>
@@ -4958,7 +4980,7 @@ when fs.exists("README.md") {
       <!-- ═══════════════ SECTION 29B: STDLIB DB ═══════════════ -->
       <section class="doc-section" id="sec-stdlib-db">
         <div class="op-rail"><span class="op">0x20B OP_STD</span><span class="op-addr">STDLIB_DB</span></div>
-        <h1>Standard Library: use "db"</h1>
+        <h2 class="section-title">Standard Library: use "db"</h2>
         <p>High-level SQLite CRUD wrapper built over <code>use "sqlite"</code>. Automatically handles parameter binding, typed column decoding, and prepared statements. <a href="https://packages.ez-lang.site/packages/db" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">Full docs on packages.ez-lang.site →</a></p>
         <div class="table-wrap">
           <table>
@@ -4987,7 +5009,7 @@ d.close()</code></pre>
       <!-- ═══════════════ SECTION 29C: STDLIB DATETIME ═══════════════ -->
       <section class="doc-section" id="sec-stdlib-datetime">
         <div class="op-rail"><span class="op">0x20C OP_STD</span><span class="op-addr">STDLIB_DATETIME</span></div>
-        <h1>Standard Library: use "datetime"</h1>
+        <h2 class="section-title">Standard Library: use "datetime"</h2>
         <p>Comprehensive date, time, calendar arithmetic, ISO-8601 parsing, pattern formatting, and DST-aware time zone library. <a href="https://packages.ez-lang.site/packages/datetime" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">Full docs on packages.ez-lang.site →</a></p>
         <div class="table-wrap">
           <table>
@@ -5014,7 +5036,7 @@ out relativeTime(addHours(ts, -3), ts) <span class="cmt"># "3 hours ago"</span><
       <!-- ═══════════════ SECTION 29D: STDLIB HTTPX ═══════════════ -->
       <section class="doc-section" id="sec-stdlib-httpx">
         <div class="op-rail"><span class="op">0x20D OP_STD</span><span class="op-addr">STDLIB_HTTPX</span></div>
-        <h1>Standard Library: use "httpx"</h1>
+        <h2 class="section-title">Standard Library: use "httpx"</h2>
         <p>Full-featured HTTP client providing real status codes, response headers, all HTTP verbs, JSON helpers, and file downloads. <a href="https://packages.ez-lang.site/packages/httpx" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">Full docs on packages.ez-lang.site →</a></p>
         <div class="table-wrap">
           <table>
@@ -5039,7 +5061,7 @@ r.raiseForStatus()</code></pre>
       <!-- ═══════════════ SECTION 29D-2: STDLIB NET ═══════════════ -->
       <section class="doc-section" id="sec-stdlib-net">
         <div class="op-rail"><span class="op">0x20D OP_STD</span><span class="op-addr">STDLIB_NET</span></div>
-        <h1>Standard Library: use "net"</h1>
+        <h2 class="section-title">Standard Library: use "net"</h2>
         <p>Production-grade async networking suite built on native TCP, UDP, WebSocket, and streaming HTTP primitives with timeout support and typed errors. <a href="https://packages.ez-lang.site/packages/net" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">Full docs on packages.ez-lang.site →</a></p>
         <div class="table-wrap">
           <table>
@@ -5073,7 +5095,7 @@ srv.close()</code></pre>
       <!-- ═══════════════ SECTION 29E: STDLIB DNS ═══════════════ -->
       <section class="doc-section" id="sec-stdlib-dns">
         <div class="op-rail"><span class="op">0x20E OP_STD</span><span class="op-addr">STDLIB_DNS</span></div>
-        <h1>Standard Library: use "dns"</h1>
+        <h2 class="section-title">Standard Library: use "dns"</h2>
         <p>DNS resolver and record inspector supporting typed records (<code>A</code>, <code>AAAA</code>, <code>MX</code>, <code>TXT</code>, <code>NS</code>, <code>CNAME</code>, <code>SOA</code>, <code>SRV</code>, <code>CAA</code>, <code>PTR</code>) and reverse lookups. <a href="https://packages.ez-lang.site/packages/dns" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">Full docs on packages.ez-lang.site →</a></p>
         <div class="table-wrap">
           <table>
@@ -5098,7 +5120,7 @@ out resolveTxt(<span class="str">"example.com"</span>)</code></pre>
       <!-- ═══════════════ SECTION 29F: STDLIB EMAIL ═══════════════ -->
       <section class="doc-section" id="sec-stdlib-email">
         <div class="op-rail"><span class="op">0x20F OP_STD</span><span class="op-addr">STDLIB_EMAIL</span></div>
-        <h1>Standard Library: use "email"</h1>
+        <h2 class="section-title">Standard Library: use "email"</h2>
         <p>SMTP email client with MIME message construction, attachments, and typed error classes (<code>EmailError</code>, <code>SmtpConnectionError</code>, <code>SmtpAuthError</code>, <code>AttachmentError</code>). <a href="https://packages.ez-lang.site/packages/email" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">Full docs on packages.ez-lang.site →</a></p>
         <div class="table-wrap">
           <table>
@@ -5122,7 +5144,7 @@ send_quick(<span class="str">"smtp.example.com"</span>, 587, <span class="str">"
       <!-- ═══════════════ SECTION 29G: STDLIB OS ═══════════════ -->
       <section class="doc-section" id="sec-stdlib-os">
         <div class="op-rail"><span class="op">0x20G OP_STD</span><span class="op-addr">STDLIB_OS</span></div>
-        <h1>Standard Library: use "os"</h1>
+        <h2 class="section-title">Standard Library: use "os"</h2>
         <p>Cross-platform system utilities exposing environment variables, path manipulation, process execution, clipboard, shell helpers, and standard directories without shadowing the built-in <code>os()</code> function. <a href="https://packages.ez-lang.site/packages/os" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">Full docs on packages.ez-lang.site →</a></p>
         <div class="table-wrap">
           <table>
@@ -5148,7 +5170,7 @@ out dirs.home()</code></pre>
       <!-- ═══════════════ SECTION 29H: STDLIB SYSINFO ═══════════════ -->
       <section class="doc-section" id="sec-stdlib-sysinfo">
         <div class="op-rail"><span class="op">0x20H OP_STD</span><span class="op-addr">STDLIB_SYSINFO</span></div>
-        <h1>Standard Library: use "sysinfo"</h1>
+        <h2 class="section-title">Standard Library: use "sysinfo"</h2>
         <p>System, hardware, and process metrics module for querying CPU, memory, disk, host, battery, and running processes. <a href="https://packages.ez-lang.site/packages/sysinfo" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">Full docs on packages.ez-lang.site →</a></p>
         <div class="table-wrap">
           <table>
@@ -5172,7 +5194,7 @@ out summary()</code></pre>
       <!-- ═══════════════ SECTION 29I: STDLIB RUNTIME ═══════════════ -->
       <section class="doc-section" id="sec-stdlib-runtime">
         <div class="op-rail"><span class="op">0x20I OP_STD</span><span class="op-addr">STDLIB_RUNTIME</span></div>
-        <h1>Standard Library: use "runtime"</h1>
+        <h2 class="section-title">Standard Library: use "runtime"</h2>
         <p>Structured wrapper over EZ's runtime controllers: <code>gc</code> (<code>GCController</code>), <code>vm</code> (<code>VMController</code>), <code>perf</code> (<code>PerfController</code>), <code>stack</code> (<code>StackController</code>), <code>sys</code> (<code>SysController</code>), and <code>info</code> (<code>InfoController</code>). <a href="https://packages.ez-lang.site/packages/runtime" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">Full docs on packages.ez-lang.site →</a></p>
         <div class="table-wrap">
           <table>
@@ -5198,7 +5220,7 @@ out stack.trace()</code></pre>
       <!-- ═══════════════ SECTION 29J: STDLIB SANDBOX ═══════════════ -->
       <section class="doc-section" id="sec-stdlib-sandbox">
         <div class="op-rail"><span class="op">0x20J OP_STD</span><span class="op-addr">STDLIB_SANDBOX</span></div>
-        <h1>Standard Library: use "sandbox"</h1>
+        <h2 class="section-title">Standard Library: use "sandbox"</h2>
         <p>Isolated code evaluation with configurable instruction budgets, recursion limits, and blocked-builtin guards via <code>Sandbox</code>, <code>create(options)</code>, and <code>run(code, options)</code>. <a href="https://packages.ez-lang.site/packages/sandbox" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">Full docs on packages.ez-lang.site →</a></p>
         <div class="table-wrap">
           <table>
@@ -5221,7 +5243,7 @@ out run(<span class="str">"1 + 2 * 3"</span>, {<span class="str">"maxInstruction
       <!-- ═══════════════ SECTION 29K: STDLIB STEGO ═══════════════ -->
       <section class="doc-section" id="sec-stdlib-stego">
         <div class="op-rail"><span class="op">0x20K OP_STD</span><span class="op-addr">STDLIB_STEGO</span></div>
-        <h1>Standard Library: use "stego"</h1>
+        <h2 class="section-title">Standard Library: use "stego"</h2>
         <p>BMP image steganography library for hiding and extracting encrypted payloads inside bitmap images (<code>createCarrier</code>, <code>capacity</code>, <code>hasSecret</code>, <code>encode</code>, <code>decode</code>, <code>encodeFile</code>, <code>decodeFile</code>). <a href="https://packages.ez-lang.site/packages/stego" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">Full docs on packages.ez-lang.site →</a></p>
         <div class="table-wrap">
           <table>
@@ -5247,7 +5269,7 @@ out decode(encoded, <span class="str">"passphrase"</span>)</code></pre>
       <!-- ═══════════════ SECTION 30: STDLIB TESTING ═══════════════ -->
       <section class="doc-section" id="sec-stdlib-testing">
         <div class="op-rail"><span class="op">0x21 OP_TEST</span><span class="op-addr">TESTING_PACKAGE</span></div>
-        <h1>use "testing" (Unit Test Framework)</h1>
+        <h2 class="section-title">use "testing" (Unit Test Framework)</h2>
         <p>BDD-style suites, rich assertions, and test doubles (<code>spy</code>, <code>stub</code>, <code>mock</code>). Full package documentation: <a href="https://packages.ez-lang.site/packages/testing" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">packages.ez-lang.site/packages/testing</a></p>
         <div class="table-wrap">
           <table>
@@ -5280,7 +5302,7 @@ describe("Math &amp; Spies", || {
       <!-- ═══════════════ SECTION 31: WIN32 GUI ═══════════════ -->
       <section class="doc-section" id="sec-gui">
         <div class="op-rail"><span class="op">0x22 OP_GUI</span><span class="op-addr">WIN32_GUI_FRAMEWORK</span></div>
-        <h1>Win32 Native Desktop GUI Framework</h1>
+        <h2 class="section-title">Win32 Native Desktop GUI Framework</h2>
 
         <div class="code-box">
           <div class="code-header"><div class="code-title"><span class="code-dot dot-green"></span><span>gui_app.ez</span></div><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
@@ -5306,7 +5328,7 @@ gui_loop()</code></pre>
       <!-- ═══════════════ SECTION 32: CLI TOOLS ═══════════════ -->
       <section class="doc-section" id="sec-cli-tools">
         <div class="op-rail"><span class="op">0x23 OP_TOOLS</span><span class="op-addr">CLI_AND_PACKAGER</span></div>
-        <h1>CLI, Packager & Disassembler Reference</h1>
+        <h2 class="section-title">CLI, Packager & Disassembler Reference</h2>
         <p>Complete guide to command-line utilities, compiler flags, and standalone packaging built directly into <code>ez.exe</code>.</p>
 
         <h2>1. Standalone Windows Executable Bundler</h2>
@@ -5359,7 +5381,7 @@ ez --trace main.ez</code></pre>
       <!-- ═══════════════ SECTION 32B: PACKAGES, REGISTRY & SECURITY ═══════════════ -->
       <section class="doc-section" id="sec-cli-packages-security">
         <div class="op-rail"><span class="op">0x23B OP_PKG</span><span class="op-addr">PACKAGES_AND_SECURITY</span></div>
-        <h1>Package Manager, Security Registry & Sandbox</h1>
+        <h2 class="section-title">Package Manager, Security Registry & Sandbox</h2>
         <p>EZ features an integrated, production-ready package management ecosystem and capability-based security sandbox built directly into the CLI. It provides zero-dependency dependency resolution, package publishing, static permission auditing, and fine-grained capability isolation.</p>
 
         <h2>1. Package Initialization & Manifest (<code>package.ez</code>)</h2>
@@ -5510,7 +5532,7 @@ ez --safe --no-prompt --allow-read=./input.csv --allow-write=./output.csv script
       <!-- ═══════════════ SECTION 33: PLAYGROUND ═══════════════ -->
       <section class="doc-section" id="sec-playground">
         <div class="op-rail"><span class="op">0x24 OP_PLAY</span><span class="op-addr">INTERACTIVE_SIMULATOR</span></div>
-        <h1>Interactive Code Playground</h1>
+        <h2 class="section-title">Interactive Code Playground</h2>
 
         <div class="playground-box">
           <div class="playground-toolbar">
