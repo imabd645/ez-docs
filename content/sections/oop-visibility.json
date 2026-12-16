@@ -1,0 +1,14 @@
+{
+  "id": "oop-visibility",
+  "title": "Visibility (hidden/shown) & Static Members",
+  "category": "object-oriented-programming",
+  "order": 3,
+  "sidebar": true,
+  "toc_title": "Visibility & Static",
+  "toc_order": 18,
+  "search_title": "",
+  "search_desc": "",
+  "search_order": null,
+  "format": "html",
+  "body": "        <div class=\"op-rail\"><span class=\"op\">0x0A OP_VIS</span><span class=\"op-addr\">MEMBER_VISIBILITY</span></div>\n        <h2 class=\"section-title\">OOP: Member Visibility & Static Members</h2>\n        <p>EZ supports explicit member encapsulation with <code>hidden</code> (private) and <code>shown</code> (public), as well as <code>static</code> methods and properties bound directly to the class model.</p>\n\n        <div class=\"code-box\">\n          <div class=\"code-header\"><div class=\"code-title\"><span class=\"code-dot dot-green\"></span><span>visibility.ez</span></div><button class=\"copy-btn\" onclick=\"copyCode(this)\">Copy</button></div>\n          <pre><code><span class=\"kw\">model</span> <span class=\"type\">SecurityVault</span> {\n    <span class=\"cmt\"># Hidden (private) member</span>\n    <span class=\"kw\">hidden</span> passkey = \"secret_key_123\"\n\n    <span class=\"cmt\"># Shown (public) member</span>\n    <span class=\"kw\">shown</span> owner = \"Admin\"\n\n    <span class=\"cmt\"># Static helper method</span>\n    <span class=\"kw\">static task</span> <span class=\"fn\">generateKey</span>(salt) {\n        <span class=\"kw\">give</span> \"KEY_\" + str(salt)\n    }\n\n    <span class=\"kw\">task</span> <span class=\"fn\">unlock</span>(key) {\n        <span class=\"kw\">give</span> key == <span class=\"kw\">self</span>.passkey\n    }\n}\n\nout SecurityVault.generateKey(42) <span class=\"cmt\"># \"KEY_42\"</span>\nv = SecurityVault()\nout v.unlock(\"secret_key_123\")    <span class=\"cmt\"># true</span></code></pre>\n        </div>\n\n        <h2>Visibility &amp; Static Rules</h2>\n        <div class=\"table-wrap\">\n          <table>\n            <thead><tr><th>Modifier</th><th>Accessible From</th><th>Notes</th></tr></thead>\n            <tbody>\n              <tr><td><code>shown</code> (default)</td><td>Anywhere</td><td>Public property or method on an instance.</td></tr>\n              <tr><td><code>hidden</code></td><td>Inside the model (<code>self</code>)</td><td>External reads/writes/calls throw an access error. Works on both fields and <code>hidden task</code> helpers.</td></tr>\n              <tr><td><code>static</code></td><td>Class only (<code>Model.member</code>)</td><td>Shared across the model; cannot be called off an instance (<code>v.generateKey()</code> is an error).</td></tr>\n            </tbody>\n          </table>\n        </div>"
+}

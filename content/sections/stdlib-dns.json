@@ -1,0 +1,14 @@
+{
+  "id": "stdlib-dns",
+  "title": "use \"dns\" (DNS Resolver)",
+  "category": "standard-library-tools",
+  "order": 8,
+  "sidebar": true,
+  "toc_title": "",
+  "toc_order": null,
+  "search_title": "",
+  "search_desc": "",
+  "search_order": null,
+  "format": "html",
+  "body": "        <div class=\"op-rail\"><span class=\"op\">0x20E OP_STD</span><span class=\"op-addr\">STDLIB_DNS</span></div>\n        <h2 class=\"section-title\">Standard Library: use \"dns\"</h2>\n        <p>DNS resolver and record inspector supporting typed records (<code>A</code>, <code>AAAA</code>, <code>MX</code>, <code>TXT</code>, <code>NS</code>, <code>CNAME</code>, <code>SOA</code>, <code>SRV</code>, <code>CAA</code>, <code>PTR</code>) and reverse lookups. <a href=\"https://packages.ez-lang.site/packages/dns\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);text-decoration:underline;\">Full docs on packages.ez-lang.site →</a></p>\n        <div class=\"table-wrap\">\n          <table>\n            <thead><tr><th>Function / Model</th><th>Description</th></tr></thead>\n            <tbody>\n              <tr><td><code>resolve(domain, type = \"A\")</code></td><td>Resolves any DNS record type (<code>A</code>, <code>AAAA</code>, <code>MX</code>, <code>TXT</code>, <code>NS</code>, <code>CNAME</code>, <code>SOA</code>, <code>SRV</code>, <code>CAA</code>, <code>PTR</code>).</td></tr>\n              <tr><td><code>resolve4</code> / <code>resolve6</code> / <code>resolveMx</code> / <code>resolveTxt</code></td><td>Convenience resolvers for IPv4, IPv6, mail exchangers, and TXT records (plus <code>resolveNs</code>, <code>resolveCname</code>, <code>resolveSoa</code>).</td></tr>\n              <tr><td><code>Resolver()</code> / <code>DnsSecurity</code> / <code>ipToReverseDomain(ip)</code></td><td>Custom resolver configuration, security checks, and reverse-DNS domain formatting.</td></tr>\n            </tbody>\n          </table>\n        </div>\n        <div class=\"code-box\">\n          <div class=\"code-header\"><div class=\"code-title\"><span class=\"code-dot dot-green\"></span><span>dns_demo.ez</span></div><button class=\"copy-btn\" onclick=\"copyCode(this)\">Copy</button></div>\n          <pre><code><span class=\"kw\">use</span> <span class=\"str\">\"dns\"</span>\n\nout resolve4(<span class=\"str\">\"example.com\"</span>)\nout resolveMx(<span class=\"str\">\"example.com\"</span>)\nout resolveTxt(<span class=\"str\">\"example.com\"</span>)</code></pre>\n        </div>"
+}

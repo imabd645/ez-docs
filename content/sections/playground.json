@@ -1,0 +1,14 @@
+{
+  "id": "playground",
+  "title": "Interactive Code Playground",
+  "category": "standard-library-tools",
+  "order": 18,
+  "sidebar": true,
+  "toc_title": "Playground",
+  "toc_order": 48,
+  "search_title": "",
+  "search_desc": "",
+  "search_order": null,
+  "format": "html",
+  "body": "        <div class=\"op-rail\"><span class=\"op\">0x24 OP_PLAY</span><span class=\"op-addr\">INTERACTIVE_SIMULATOR</span></div>\n        <h2 class=\"section-title\">Interactive Code Playground</h2>\n\n        <div class=\"playground-box\">\n          <div class=\"playground-toolbar\">\n            <div style=\"display:flex; align-items:center; gap:10px;\">\n              <span style=\"font-family:var(--mono); font-size:12px; color:var(--text-3);\">Template:</span>\n              <select class=\"preset-select\" id=\"presetSelector\" onchange=\"loadPreset()\">\n                <option value=\"hello\">Hello World & Primitives</option>\n                <option value=\"custom_exceptions\">Custom Exceptions (extends Exception)</option>\n                <option value=\"oop_inheritance\">OOP Models & Inheritance</option>\n                <option value=\"structs_enums\">Structs & Enums</option>\n                <option value=\"pattern_matching\">Pattern Matching (match & ADT)</option>\n                <option value=\"builtin_classes\">Built-in Classes (File & DateTime)</option>\n                <option value=\"sqlite\">SQLite Database Transactions</option>\n                <option value=\"concurrency\">Channel & Atomic Concurrency</option>\n                <option value=\"gui\">Win32 Native Desktop GUI</option>\n              </select>\n            </div>\n            <button class=\"run-btn\" onclick=\"runPlayground()\">▶ Run Code</button>\n          </div>\n\n          <div class=\"playground-editor-wrap\">\n            <textarea class=\"playground-textarea\" id=\"playgroundCode\" spellcheck=\"false\"></textarea>\n            <div class=\"playground-output\" id=\"playgroundOutput\">Press \"Run Code\" to execute...</div>\n          </div>\n        </div>"
+}

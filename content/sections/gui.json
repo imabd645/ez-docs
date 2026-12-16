@@ -1,0 +1,14 @@
+{
+  "id": "gui",
+  "title": "Win32 Native Desktop GUI",
+  "category": "standard-library-tools",
+  "order": 15,
+  "sidebar": true,
+  "toc_title": "Win32 GUI",
+  "toc_order": 45,
+  "search_title": "",
+  "search_desc": "",
+  "search_order": null,
+  "format": "html",
+  "body": "        <div class=\"op-rail\"><span class=\"op\">0x22 OP_GUI</span><span class=\"op-addr\">WIN32_GUI_FRAMEWORK</span></div>\n        <h2 class=\"section-title\">Win32 Native Desktop GUI Framework</h2>\n\n        <div class=\"code-box\">\n          <div class=\"code-header\"><div class=\"code-title\"><span class=\"code-dot dot-green\"></span><span>gui_app.ez</span></div><button class=\"copy-btn\" onclick=\"copyCode(this)\">Copy</button></div>\n          <pre><code>win = gui_window(\"EZ Native Dashboard\", 480, 320)\nlbl = gui_create_label(win, \"Enter username:\", 20, 20, 200, 24)\ntxt = gui_create_textbox(win, \"admin\", 20, 50, 240, 28)\nbtn = gui_create_button(win, \"Log In\", 20, 90, 120, 32, || {\n    val = gui_get_value(txt)\n    gui_msgbox(\"Success\", `Welcome, {val}!`, 0)\n})\n\ncanvas = gui_create_canvas(win, 20, 140, 440, 140)\ngui_begin_draw(canvas)\ngui_clear(canvas, 20, 24, 34)\ngui_draw_rect(canvas, 10, 10, 80, 50, 232, 163, 61)\ngui_draw_circle(canvas, 160, 35, 25, 95, 212, 196)\ngui_end_draw(canvas)\n\ngui_loop()</code></pre>\n        </div>"
+}

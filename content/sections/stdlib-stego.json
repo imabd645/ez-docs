@@ -1,0 +1,14 @@
+{
+  "id": "stdlib-stego",
+  "title": "use \"stego\" (Steganography)",
+  "category": "standard-library-tools",
+  "order": 14,
+  "sidebar": true,
+  "toc_title": "",
+  "toc_order": null,
+  "search_title": "",
+  "search_desc": "",
+  "search_order": null,
+  "format": "html",
+  "body": "        <div class=\"op-rail\"><span class=\"op\">0x20K OP_STD</span><span class=\"op-addr\">STDLIB_STEGO</span></div>\n        <h2 class=\"section-title\">Standard Library: use \"stego\"</h2>\n        <p>BMP image steganography library for hiding and extracting encrypted payloads inside bitmap images (<code>createCarrier</code>, <code>capacity</code>, <code>hasSecret</code>, <code>encode</code>, <code>decode</code>, <code>encodeFile</code>, <code>decodeFile</code>). <a href=\"https://packages.ez-lang.site/packages/stego\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);text-decoration:underline;\">Full docs on packages.ez-lang.site →</a></p>\n        <div class=\"table-wrap\">\n          <table>\n            <thead><tr><th>Function</th><th>Description</th></tr></thead>\n            <tbody>\n              <tr><td><code>createCarrier(w, h, hexColor)</code> / <code>parseHexColor(hex)</code></td><td>Generates an in-memory BMP carrier image of size <code>w × h</code>.</td></tr>\n              <tr><td><code>capacity(bmp)</code> / <code>hasSecret(bmp)</code></td><td>Reports maximum embeddable byte capacity and checks for an embedded payload.</td></tr>\n              <tr><td><code>encode(bmp, secret, key)</code> / <code>decode(bmp, key)</code></td><td>Encrypts and embeds a secret string into BMP bytes, or extracts and decrypts it.</td></tr>\n              <tr><td><code>encodeFile(inBmp, outBmp, secret, key)</code> / <code>decodeFile(bmpPath, key)</code></td><td>File-based steganography helpers reading/writing BMP files directly on disk.</td></tr>\n            </tbody>\n          </table>\n        </div>\n        <div class=\"code-box\">\n          <div class=\"code-header\"><div class=\"code-title\"><span class=\"code-dot dot-green\"></span><span>stego_demo.ez</span></div><button class=\"copy-btn\" onclick=\"copyCode(this)\">Copy</button></div>\n          <pre><code><span class=\"kw\">use</span> <span class=\"str\">\"stego\"</span>\n\nbmp = createCarrier(64, 64, <span class=\"str\">\"#1a2b3c\"</span>)\nencoded = encode(bmp, <span class=\"str\">\"secret payload\"</span>, <span class=\"str\">\"passphrase\"</span>)\nout decode(encoded, <span class=\"str\">\"passphrase\"</span>)</code></pre>\n        </div>"
+}

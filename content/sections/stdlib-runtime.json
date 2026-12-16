@@ -1,0 +1,14 @@
+{
+  "id": "stdlib-runtime",
+  "title": "use \"runtime\" (GC & VM Controls)",
+  "category": "standard-library-tools",
+  "order": 12,
+  "sidebar": true,
+  "toc_title": "",
+  "toc_order": null,
+  "search_title": "",
+  "search_desc": "",
+  "search_order": null,
+  "format": "html",
+  "body": "        <div class=\"op-rail\"><span class=\"op\">0x20I OP_STD</span><span class=\"op-addr\">STDLIB_RUNTIME</span></div>\n        <h2 class=\"section-title\">Standard Library: use \"runtime\"</h2>\n        <p>Structured wrapper over EZ's runtime controllers: <code>gc</code> (<code>GCController</code>), <code>vm</code> (<code>VMController</code>), <code>perf</code> (<code>PerfController</code>), <code>stack</code> (<code>StackController</code>), <code>sys</code> (<code>SysController</code>), and <code>info</code> (<code>InfoController</code>). <a href=\"https://packages.ez-lang.site/packages/runtime\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);text-decoration:underline;\">Full docs on packages.ez-lang.site →</a></p>\n        <div class=\"table-wrap\">\n          <table>\n            <thead><tr><th>Controller</th><th>Purpose</th></tr></thead>\n            <tbody>\n              <tr><td><code>gc</code></td><td>Trigger collection, enable/disable cycle collector, query tracked objects and thresholds.</td></tr>\n              <tr><td><code>vm</code></td><td>Read/set instruction budgets and maximum recursion depth.</td></tr>\n              <tr><td><code>perf</code> / <code>stack</code></td><td>Timing/profiling helpers and live call-stack inspection.</td></tr>\n              <tr><td><code>sys</code> / <code>info</code></td><td>Current working directory, PID, and interpreter version/build metadata.</td></tr>\n            </tbody>\n          </table>\n        </div>\n        <div class=\"code-box\">\n          <div class=\"code-header\"><div class=\"code-title\"><span class=\"code-dot dot-green\"></span><span>runtime_demo.ez</span></div><button class=\"copy-btn\" onclick=\"copyCode(this)\">Copy</button></div>\n          <pre><code><span class=\"kw\">use</span> <span class=\"str\">\"runtime\"</span>\n\nout info.engine()\nout gc.stats()\nout stack.trace()</code></pre>\n        </div>"
+}

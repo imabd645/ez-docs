@@ -1,0 +1,240 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+# GitHub backend. The admin panel saves by committing JSON files to the repo;
+# the "Build & Deploy Docs" GitHub Action then rebuilds index.html.
+backend:
+  name: github
+  repo: imabd645/ez-docs
+  branch: main
+  # 1. Deploy the OAuth worker (see ADMIN_README.md step 1)
+  # 2. Replace the URL below with your worker URL
+  base_url: https://abcd.imabd645.workers.dev
+
+commit_messages:
+  create: "docs: create {{collection}} \"{{slug}}\""
+  update: "docs: update {{collection}} \"{{slug}}\""
+  delete: "docs: delete {{collection}} \"{{slug}}\""
+  uploadMedia: "docs: upload {{path}}"
+  deleteMedia: "docs: delete {{path}}"
+
+media_folder: "content/uploads"
+public_folder: "/content/uploads"
+
+collections:
+  # -------------------------------------------------------------------------
+  # Documentation sections (one JSON file per section)
+  # -------------------------------------------------------------------------
+  - name: sections
+    label: Documentation Sections
+    label_singular: Section
+    folder: content/sections
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: id
+    slug: "{{fields.id}}"
+    summary: "{{order}}. {{title}} [{{category}}]"
+    sortable_fields: [category, order, title, id]
+    fields:
+      - name: id
+        label: Section ID
+        widget: string
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Use lowercase letters, numbers and dashes only (e.g. my-new-topic)']
+        hint: "Used in the URL, e.g. #my-new-topic. Do not rename an existing ID unless you are fine with old links breaking."
+      - name: title
+        label: Sidebar Label
+        widget: string
+      - name: category
+        label: Sidebar Category ID
+        widget: string
+        hint: "Must match an id from the Sidebar Categories collection. Current ids: getting-started, primitives-syntax, object-oriented-programming, types-enums, concurrency-async, error-handling, testing-runner, builtins-by-category, standard-library-tools"
+      - name: order
+        label: Order in Category
+        widget: number
+        value_type: int
+        default: 1
+        min: 0
+      - name: sidebar
+        label: Show in Left Sidebar
+        widget: boolean
+        default: true
+      - name: toc_title
+        label: Quick Nav Title
+        widget: string
+        required: false
+        hint: "Title shown in the right-hand Quick Navigation. Leave empty to hide this section from Quick Navigation."
+      - name: toc_order
+        label: Quick Nav Position
+        widget: number
+        value_type: int
+        required: false
+        hint: "1-based position in Quick Navigation. Leave empty to append at the end."
+      - name: toc_action
+        label: Quick Nav Click Action
+        widget: select
+        options: [section, classTab]
+        default: section
+        required: false
+        hint: "Leave as 'section'. Only the Built-in Classes section uses 'classTab'."
+      - name: toc_tab
+        label: Quick Nav Class Tab
+        widget: string
+        required: false
+        hint: "Only for classTab action (e.g. file)."
+      - name: search_title
+        label: Search Result — Title
+        widget: string
+        required: false
+        hint: "Leave empty to exclude this section from search."
+      - name: search_desc
+        label: Search Result — Description
+        widget: string
+        required: false
+      - name: search_order
+        label: Search Result — Position
+        widget: number
+        value_type: int
+        required: false
+        hint: "Leave empty to append at the end of search results."
+      - name: format
+        label: Content Format
+        widget: select
+        options: [html, markdown]
+        default: markdown
+        hint: "markdown = write normal Markdown (recommended for new sections). html = raw HTML with syntax-highlighted code boxes (used by the existing sections)."
+      - name: body
+        label: Content
+        widget: code
+        default_language: html
+        output_code_only: true
+        allow_language_selection: false
+        wrap: true
+        hint: "In markdown mode: # Heading, paragraphs, **bold**, - lists, and ```lang fenced code blocks (rendered as copyable code boxes). In html mode: raw HTML, matching the style of existing sections (code-box / code-header / pre markup)."
+
+  # -------------------------------------------------------------------------
+  # Sidebar categories (accordion groups)
+  # -------------------------------------------------------------------------
+  - name: navigation
+    label: Sidebar Categories
+    files:
+      - name: categories
+        label: Sidebar & Quick Navigation Groups
+        file: content/categories.json
+        fields:
+          - name: categories
+            label: Categories
+            widget: list
+            summary: "{{fields.order}}. {{fields.title}} [{{fields.id}}]"
+            hint: "Left sidebar accordion groups. Sections are listed under the category whose id matches their category field, ordered by their order value. The custom items list is only needed for the Built-in Classes category (its class tabs)."
+            fields:
+              - name: id
+                label: Category ID
+                widget: string
+                pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Use lowercase letters, numbers and dashes only']
+                hint: "Referenced by each section's Sidebar Category ID field."
+              - name: title
+                label: Sidebar Title
+                widget: string
+                hint: "Displayed as the accordion header, e.g. \"11. My New Category\"."
+              - name: order
+                label: Order
+                widget: number
+                value_type: int
+              - name: accordion_id
+                label: Accordion HTML ID
+                widget: string
+                required: false
+                hint: "Only used by Built-in Classes: accordion-classes"
+              - name: items
+                label: Custom Items (class tabs)
+                widget: list
+                required: false
+                hint: "Only used by the Built-in Classes category. Each item is a button that calls selectClassTab(target)."
+                fields:
+                  - name: label
+                    label: Button Label
+                    widget: string
+                  - name: action
+                    label: Action
+                    widget: select
+                    options: [classTab]
+                    default: classTab
+                  - name: target
+                    label: Class Tab ID
+                    widget: string
+                    hint: "e.g. file, datetime, timer, atomic, channel, buffer, mutex, exceptions"
+                  - name: search_title
+                    label: Search Result — Title
+                    widget: string
+                    required: false
+                  - name: search_desc
+                    label: Search Result — Description
+                    widget: string
+                    required: false
+                  - name: search_order
+                    label: Search Result — Position
+                    widget: number
+                    value_type: int
+                    required: false
+
+  # -------------------------------------------------------------------------
+  # Site-wide settings, SEO and header navigation
+  # -------------------------------------------------------------------------
+  - name: settings
+    label: Site Settings
+    files:
+      - name: site
+        label: Site Settings, SEO & Header
+        file: content/site.json
+        fields:
+          - { name: site_name, label: Site Name, widget: string }
+          - { name: title, label: Browser / Meta Title, widget: string }
+          - { name: description, label: Meta Description, widget: text }
+          - { name: keywords, label: Meta Keywords, widget: text }
+          - { name: author, label: Author, widget: string }
+          - { name: canonical_url, label: Canonical Site URL, widget: string }
+          - { name: og_locale, label: Open Graph Locale, widget: string }
+          - { name: og_description, label: Social Share Description, widget: text }
+          - { name: twitter_title, label: Twitter Title, widget: string }
+          - { name: twitter_description, label: Twitter Description, widget: text }
+          - { name: theme_color, label: Theme Color, widget: string }
+          - { name: logo_mark, label: Logo Mark, widget: string }
+          - { name: logo_text, label: Logo Text, widget: string }
+          - { name: version, label: Version Tag, widget: string }
+          - { name: version_url, label: Version Link, widget: string }
+          - { name: github_url, label: GitHub Repository URL, widget: string }
+          - { name: website_url, label: Main Website URL, widget: string }
+          - { name: author_url, label: Author URL, widget: string }
+          - { name: packages_url, label: Packages Site URL, widget: string }
+          - name: default_section
+            label: Default Section ID
+            widget: string
+            hint: "Section shown when opening the site without a #hash (currently: overview)."
+          - name: nav_links
+            label: Header Navigation Links
+            widget: list
+            summary: "{{fields.label}} → {{fields.href}}"
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: href, label: "Link (URL or #section-id)", widget: string }
+              - name: action
+                label: Click Action
+                widget: select
+                options: [none, switchSection, selectClassTab]
+                default: none
+                required: false
+              - { name: target, label: Action Target, widget: string, required: false, hint: "Section id for switchSection, class tab id for selectClassTab." }
+              - { name: active, label: Highlight as Active, widget: boolean, default: false, required: false }
+          - name: header_pills
+            label: Header Action Pills
+            widget: list
+            summary: "{{fields.label}} → {{fields.href}}"
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: href, label: URL, widget: string }
+              - { name: title, label: Tooltip, widget: string, required: false }
+              - { name: accent, label: Accent Style, widget: boolean, default: false, required: false }
+          - { name: author_same_as, label: Author Social Links, widget: list, required: false, field: { name: url, label: URL, widget: string } }
+          - { name: software_description, label: Software Description (structured data), widget: text, required: false }
+          - { name: license, label: License URL, widget: string, required: false }

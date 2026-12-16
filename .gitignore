@@ -1,0 +1,6 @@
+node_modules/
+_site/
+*.tmp.html
+orig.tmp.html
+headA.txt
+headB.txt

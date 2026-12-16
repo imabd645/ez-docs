@@ -1,0 +1,14 @@
+{
+  "id": "stdlib-sandbox",
+  "title": "use \"sandbox\" (Isolated Eval)",
+  "category": "standard-library-tools",
+  "order": 13,
+  "sidebar": true,
+  "toc_title": "",
+  "toc_order": null,
+  "search_title": "",
+  "search_desc": "",
+  "search_order": null,
+  "format": "html",
+  "body": "        <div class=\"op-rail\"><span class=\"op\">0x20J OP_STD</span><span class=\"op-addr\">STDLIB_SANDBOX</span></div>\n        <h2 class=\"section-title\">Standard Library: use \"sandbox\"</h2>\n        <p>Isolated code evaluation with configurable instruction budgets, recursion limits, and blocked-builtin guards via <code>Sandbox</code>, <code>create(options)</code>, and <code>run(code, options)</code>. <a href=\"https://packages.ez-lang.site/packages/sandbox\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);text-decoration:underline;\">Full docs on packages.ez-lang.site →</a></p>\n        <div class=\"table-wrap\">\n          <table>\n            <thead><tr><th>Export</th><th>Description</th></tr></thead>\n            <tbody>\n              <tr><td><code>create(options = {})</code></td><td>Creates a configured <code>Sandbox</code> instance with <code>maxInstructions</code>, recursion limits, and blocked builtins.</td></tr>\n              <tr><td><code>run(code, options = {})</code></td><td>One-shot helper that creates a sandbox and evaluates <code>code</code> inside it.</td></tr>\n              <tr><td><code>getBlockedBuiltins(options)</code></td><td>Returns the list of builtins disallowed under the given sandbox policy.</td></tr>\n            </tbody>\n          </table>\n        </div>\n        <div class=\"code-box\">\n          <div class=\"code-header\"><div class=\"code-title\"><span class=\"code-dot dot-green\"></span><span>sandbox_demo.ez</span></div><button class=\"copy-btn\" onclick=\"copyCode(this)\">Copy</button></div>\n          <pre><code><span class=\"kw\">use</span> <span class=\"str\">\"sandbox\"</span>\n\nout run(<span class=\"str\">\"1 + 2 * 3\"</span>, {<span class=\"str\">\"maxInstructions\"</span>: 10000})</code></pre>\n        </div>"
+}

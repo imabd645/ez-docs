@@ -1,0 +1,14 @@
+{
+  "id": "oop-generics",
+  "title": "Generic Models [T]",
+  "category": "object-oriented-programming",
+  "order": 4,
+  "sidebar": true,
+  "toc_title": "Generic Models [T]",
+  "toc_order": 19,
+  "search_title": "",
+  "search_desc": "",
+  "search_order": null,
+  "format": "html",
+  "body": "        <div class=\"op-rail\"><span class=\"op\">0x0B OP_GEN</span><span class=\"op-addr\">GENERIC_MODELS</span></div>\n        <h2 class=\"section-title\">OOP: Generic Models [T]</h2>\n        <p>EZ models support compile-time generic type parameter annotations: <code>model Container[T]</code>.</p>\n\n        <div class=\"code-box\">\n          <div class=\"code-header\"><div class=\"code-title\"><span class=\"code-dot dot-green\"></span><span>generics.ez</span></div><button class=\"copy-btn\" onclick=\"copyCode(this)\">Copy</button></div>\n          <pre><code><span class=\"kw\">model</span> <span class=\"type\">Box</span>[T] {\n    <span class=\"kw\">init</span>(value: T) {\n        <span class=\"kw\">self</span>.value = value\n    }\n\n    <span class=\"kw\">task</span> <span class=\"fn\">get</span>(): T {\n        <span class=\"kw\">give</span> <span class=\"kw\">self</span>.value\n    }\n}\n\nintBox = Box(100)\nstrBox = Box(\"Hello Generics\")\nout intBox.get() <span class=\"cmt\"># 100</span>\nout strBox.get() <span class=\"cmt\"># \"Hello Generics\"</span>\n\n<span class=\"cmt\"># Multi-parameter generics</span>\n<span class=\"kw\">model</span> <span class=\"type\">Pair</span>[K, V] {\n    <span class=\"kw\">init</span>(key: K, val: V) {\n        <span class=\"kw\">self</span>.key = key\n        <span class=\"kw\">self</span>.val = val\n    }\n}\n\np = Pair[string, int](<span class=\"str\">\"retries\"</span>, 3)\nout `{p.key} = {p.val}`</code></pre>\n        </div>"
+}

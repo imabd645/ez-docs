@@ -1,0 +1,76 @@
+{
+  "site_name": "EZ Language Documentation",
+  "title": "EZ Language — Official Documentation & Complete Language Specification",
+  "description": "Official comprehensive documentation, language specification, built-in classes, and complete API reference for the EZ Language — the modern scripting language for Windows with built-in GUI, SQLite, async/await, and single .exe bundler.",
+  "keywords": "EZ language, EZ programming language, EZ documentation, EZ language specification, EZ builtins, EZ standard library, EZ CLI, EZ SQLite, EZ GUI, EZ async, EZ FFI",
+  "author": "Abdullah Masood",
+  "canonical_url": "https://docs.ez-lang.site/",
+  "og_locale": "en_US",
+  "og_description": "Official documentation, language specification, built-in classes, standard library and complete API reference for the EZ programming language.",
+  "twitter_title": "EZ Language — Official Documentation",
+  "twitter_description": "Official documentation, language specification, built-in classes, standard library and complete API reference for the EZ programming language.",
+  "theme_color": "#0d0f14",
+  "logo_mark": "EZ",
+  "logo_text": "EZ-Language",
+  "version": "v5.5.1",
+  "version_url": "https://github.com/imabd645/EZ-language/releases",
+  "github_url": "https://github.com/imabd645/EZ-language",
+  "website_url": "https://ez-lang.site/",
+  "author_url": "https://ez-lang.site/creator.html",
+  "packages_url": "https://packages.ez-lang.site/",
+  "default_section": "overview",
+  "nav_links": [
+    {
+      "label": "Docs",
+      "href": "#overview",
+      "action": "switchSection",
+      "target": "overview",
+      "active": true
+    },
+    {
+      "label": "Classes",
+      "href": "#builtin-classes",
+      "action": "selectClassTab",
+      "target": "file"
+    },
+    {
+      "label": "Builtins",
+      "href": "#builtins-math",
+      "action": "switchSection",
+      "target": "builtins-math"
+    },
+    {
+      "label": "Standard Lib",
+      "href": "#stdlib-sqlite",
+      "action": "switchSection",
+      "target": "stdlib-sqlite"
+    },
+    {
+      "label": "Website",
+      "href": "https://ez-lang.site/"
+    },
+    {
+      "label": "Packages",
+      "href": "https://packages.ez-lang.site/"
+    }
+  ],
+  "header_pills": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/imabd645/EZ-language",
+      "title": "GitHub Repository"
+    },
+    {
+      "label": "Releases",
+      "href": "https://github.com/imabd645/EZ-language/releases",
+      "title": "Download Releases",
+      "accent": true
+    }
+  ],
+  "author_same_as": [
+    "https://github.com/imabd645",
+    "https://iamabd.site"
+  ],
+  "software_description": "A modern scripting language with a bytecode VM, native Windows GUI, SQLite, async/await and single-file .exe bundler.",
+  "license": "https://opensource.org/licenses/MIT"
+}

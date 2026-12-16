@@ -1,0 +1,14 @@
+{
+  "id": "oop-inheritance",
+  "title": "Inheritance & Polymorphism (extends, super)",
+  "category": "object-oriented-programming",
+  "order": 2,
+  "sidebar": true,
+  "toc_title": "Inheritance & Super",
+  "toc_order": 17,
+  "search_title": "OOP: Inheritance (extends, super.init)",
+  "search_desc": "Single inheritance, method overriding, and parent class delegation",
+  "search_order": 16,
+  "format": "html",
+  "body": "        <div class=\"op-rail\"><span class=\"op\">0x0B OP_EXT</span><span class=\"op-addr\">INHERITANCE_AND_SUPER</span></div>\n        <h2 class=\"section-title\">OOP: Inheritance & Polymorphism</h2>\n        <p>Models support single inheritance via the <code>extends</code> keyword. Subclasses can call parent constructors and methods via <code>super.init(...)</code> and <code>super.method(...)</code>.</p>\n\n        <div class=\"code-box\">\n          <div class=\"code-header\"><div class=\"code-title\"><span class=\"code-dot dot-green\"></span><span>animals.ez</span></div><button class=\"copy-btn\" onclick=\"copyCode(this)\">Copy</button></div>\n          <pre><code><span class=\"kw\">model</span> <span class=\"type\">Animal</span> {\n    <span class=\"kw\">init</span>(name) {\n        <span class=\"kw\">self</span>.name = name\n    }\n\n    <span class=\"kw\">task</span> <span class=\"fn\">speak</span>() {\n        <span class=\"kw\">give</span> <span class=\"kw\">self</span>.name + <span class=\"str\">\" makes a generic sound\"</span>\n    }\n}\n\n<span class=\"kw\">model</span> <span class=\"type\">Dog</span> <span class=\"kw\">extends</span> <span class=\"type\">Animal</span> {\n    <span class=\"kw\">init</span>(name, breed) {\n        <span class=\"kw\">super</span>.init(name) <span class=\"cmt\"># Calls parent constructor</span>\n        <span class=\"kw\">self</span>.breed = breed\n    }\n\n    <span class=\"cmt\"># Method overriding with polymorphism</span>\n    <span class=\"kw\">task</span> <span class=\"fn\">speak</span>() {\n        <span class=\"kw\">give</span> <span class=\"kw\">super</span>.speak() + <span class=\"str\">\" -> barks loudly!\"</span>\n    }\n}\n\n<span class=\"kw\">model</span> <span class=\"type\">Cat</span> <span class=\"kw\">extends</span> <span class=\"type\">Animal</span> {\n    <span class=\"kw\">task</span> <span class=\"fn\">speak</span>() {\n        <span class=\"kw\">give</span> <span class=\"kw\">self</span>.name + <span class=\"str\">\" meows\"</span>\n    }\n}\n\npets = [Dog(<span class=\"str\">\"Buddy\"</span>, <span class=\"str\">\"Golden Retriever\"</span>), Cat(<span class=\"str\">\"Luna\"</span>)]\n<span class=\"kw\">get</span> pet <span class=\"kw\">in</span> pets {\n    out pet.speak()\n}</code></pre>\n        </div>"
+}

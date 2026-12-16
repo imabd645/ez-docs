@@ -1,0 +1,14 @@
+{
+  "id": "stdlib-datetime",
+  "title": "use \"datetime\" (Dates & TZ)",
+  "category": "standard-library-tools",
+  "order": 5,
+  "sidebar": true,
+  "toc_title": "",
+  "toc_order": null,
+  "search_title": "",
+  "search_desc": "",
+  "search_order": null,
+  "format": "html",
+  "body": "        <div class=\"op-rail\"><span class=\"op\">0x20C OP_STD</span><span class=\"op-addr\">STDLIB_DATETIME</span></div>\n        <h2 class=\"section-title\">Standard Library: use \"datetime\"</h2>\n        <p>Comprehensive date, time, calendar arithmetic, ISO-8601 parsing, pattern formatting, and DST-aware time zone library. <a href=\"https://packages.ez-lang.site/packages/datetime\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);text-decoration:underline;\">Full docs on packages.ez-lang.site →</a></p>\n        <div class=\"table-wrap\">\n          <table>\n            <thead><tr><th>Category</th><th>Key Functions</th></tr></thead>\n            <tbody>\n              <tr><td>Current &amp; Parsing</td><td><code>now()</code>, <code>parse(text)</code>, <code>tryParse(text)</code>, <code>parseIn(text, zone)</code>, <code>isValidDate(text)</code>, <code>makeTimestamp(y, m, d, h, mn, s, ms?)</code></td></tr>\n              <tr><td>Formatting &amp; Zones</td><td><code>toIso(ts)</code>, <code>toIsoDate(ts)</code>, <code>toHttpDate(ts)</code>, <code>formatWith(ts, pat)</code>, <code>formatIn(ts, zone, pat)</code>, <code>nowIn(zone)</code>, <code>offsetIn(ts, zone)</code></td></tr>\n              <tr><td>Arithmetic &amp; Ranges</td><td><code>addDays</code>, <code>addHours</code>, <code>addMinutes</code>, <code>addSeconds</code>, <code>addWeeks</code>, <code>addMonths</code>, <code>addYears</code>, <code>addBusinessDays</code>, <code>startOfDay</code>, <code>endOfDay</code>, <code>startOfMonth</code></td></tr>\n              <tr><td>Queries &amp; Durations</td><td><code>isSameDay</code>, <code>isToday</code>, <code>isWeekend</code>, <code>isWeekday</code>, <code>daysBetween</code>, <code>businessDaysBetween</code>, <code>humanDuration(ms)</code>, <code>relativeTime(ts, from?)</code>, <code>timeIt(fn)</code></td></tr>\n            </tbody>\n          </table>\n        </div>\n        <div class=\"code-box\">\n          <div class=\"code-header\"><div class=\"code-title\"><span class=\"code-dot dot-green\"></span><span>datetime_demo.ez</span></div><button class=\"copy-btn\" onclick=\"copyCode(this)\">Copy</button></div>\n          <pre><code><span class=\"kw\">use</span> <span class=\"str\">\"datetime\"</span>\n\nts = now()\nout toIso(ts)\nout formatIn(ts, <span class=\"str\">\"Asia/Kolkata\"</span>, <span class=\"str\">\"YYYY-MM-DD HH:mm ZZ\"</span>)\nout relativeTime(addHours(ts, -3), ts) <span class=\"cmt\"># \"3 hours ago\"</span></code></pre>\n        </div>"
+}

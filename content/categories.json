@@ -1,0 +1,112 @@
+{
+  "categories": [
+    {
+      "id": "getting-started",
+      "title": "1. Getting Started",
+      "order": 1
+    },
+    {
+      "id": "primitives-syntax",
+      "title": "2. Primitives & Syntax",
+      "order": 2
+    },
+    {
+      "id": "object-oriented-programming",
+      "title": "3. Object-Oriented Programming",
+      "order": 3
+    },
+    {
+      "id": "types-enums",
+      "title": "4. Types & Enums",
+      "order": 4
+    },
+    {
+      "id": "concurrency-async",
+      "title": "5. Concurrency & Async",
+      "order": 5
+    },
+    {
+      "id": "error-handling",
+      "title": "6. Error Handling",
+      "order": 6
+    },
+    {
+      "id": "testing-runner",
+      "title": "7. Testing & Runner",
+      "order": 7
+    },
+    {
+      "id": "builtin-classes",
+      "title": "8. Built-in Classes (8)",
+      "order": 8,
+      "accordion_id": "accordion-classes",
+      "items": [
+        {
+          "label": "📄 File (Stream I/O)",
+          "action": "classTab",
+          "target": "file",
+          "search_title": "File Class (readLine, readLines, readAll, write, seek, tell, close)",
+          "search_desc": "Stream file I/O operations and lifecycle",
+          "search_order": 20
+        },
+        {
+          "label": "🕒 DateTime (ISO & Time)",
+          "action": "classTab",
+          "target": "datetime",
+          "search_title": "DateTime Class (year, month, format, addDays, diff, toString)",
+          "search_desc": "Calendar time, timestamps and ISO 8601 formatting",
+          "search_order": 21
+        },
+        {
+          "label": "⏱️ Timer (Thread Ticks)",
+          "action": "classTab",
+          "target": "timer",
+          "search_title": "Timer Class (intervalMs, onTick, start, stop, isRunning)",
+          "search_desc": "Asynchronous background thread timer",
+          "search_order": 22
+        },
+        {
+          "label": "⚛️ Atomic (Lock-free)",
+          "action": "classTab",
+          "target": "atomic",
+          "search_title": "Atomic Class (get, set, add, sub)",
+          "search_desc": "Lock-free multi-threaded atomic integer",
+          "search_order": 23
+        },
+        {
+          "label": "📬 Channel (FIFO Queue)",
+          "action": "classTab",
+          "target": "channel",
+          "search_title": "Channel Class (send, receive, tryReceive, receiveTimeout, close)",
+          "search_desc": "Thread-safe CSP message passing FIFO queue",
+          "search_order": 24
+        },
+        {
+          "label": "💾 Buffer (Raw Bytes)",
+          "action": "classTab",
+          "target": "buffer"
+        },
+        {
+          "label": "🔒 Mutex & Lock",
+          "action": "classTab",
+          "target": "mutex"
+        },
+        {
+          "label": "⚠️ Exception Hierarchy",
+          "action": "classTab",
+          "target": "exceptions"
+        }
+      ]
+    },
+    {
+      "id": "builtins-by-category",
+      "title": "9. Builtins by Category",
+      "order": 9
+    },
+    {
+      "id": "standard-library-tools",
+      "title": "10. Standard Library & Tools",
+      "order": 10
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "stdlib-email",
+  "title": "use \"email\" (SMTP Client)",
+  "category": "standard-library-tools",
+  "order": 9,
+  "sidebar": true,
+  "toc_title": "",
+  "toc_order": null,
+  "search_title": "",
+  "search_desc": "",
+  "search_order": null,
+  "format": "html",
+  "body": "        <div class=\"op-rail\"><span class=\"op\">0x20F OP_STD</span><span class=\"op-addr\">STDLIB_EMAIL</span></div>\n        <h2 class=\"section-title\">Standard Library: use \"email\"</h2>\n        <p>SMTP email client with MIME message construction, attachments, and typed error classes (<code>EmailError</code>, <code>SmtpConnectionError</code>, <code>SmtpAuthError</code>, <code>AttachmentError</code>). <a href=\"https://packages.ez-lang.site/packages/email\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);text-decoration:underline;\">Full docs on packages.ez-lang.site →</a></p>\n        <div class=\"table-wrap\">\n          <table>\n            <thead><tr><th>Symbol</th><th>Description</th></tr></thead>\n            <tbody>\n              <tr><td><code>connect(server, port, user, pass)</code></td><td>Creates and configures an authenticated <code>SmtpClient</code> session.</td></tr>\n              <tr><td><code>send_quick(server, port, user, pass, from, to, subj, body)</code></td><td>One-shot helper to send a plain-text email without manually building a <code>Message</code>.</td></tr>\n              <tr><td><code>Message</code> / <code>SmtpClient</code> / <code>backend()</code></td><td>Build multipart MIME messages with attachments and inspect the underlying transport backend.</td></tr>\n            </tbody>\n          </table>\n        </div>\n        <div class=\"code-box\">\n          <div class=\"code-header\"><div class=\"code-title\"><span class=\"code-dot dot-green\"></span><span>email_demo.ez</span></div><button class=\"copy-btn\" onclick=\"copyCode(this)\">Copy</button></div>\n          <pre><code><span class=\"kw\">use</span> <span class=\"str\">\"email\"</span>\n\nsend_quick(<span class=\"str\">\"smtp.example.com\"</span>, 587, <span class=\"str\">\"user@example.com\"</span>, <span class=\"str\">\"secret\"</span>,\n           <span class=\"str\">\"user@example.com\"</span>, <span class=\"str\">\"to@example.com\"</span>, <span class=\"str\">\"Hello\"</span>, <span class=\"str\">\"Sent from EZ!\"</span>)</code></pre>\n        </div>"
+}

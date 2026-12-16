@@ -1,0 +1,14 @@
+{
+  "id": "custom-exceptions",
+  "title": "Custom Exception Classes (extends Exception)",
+  "category": "error-handling",
+  "order": 2,
+  "sidebar": true,
+  "toc_title": "Custom Errors",
+  "toc_order": 28,
+  "search_title": "Custom Exceptions (model CustomErr extends Exception)",
+  "search_desc": "User-defined error classes with message property and typed catch blocks",
+  "search_order": 14,
+  "format": "html",
+  "body": "        <div class=\"op-rail\"><span class=\"op\">0x14 OP_CUSTERR</span><span class=\"op-addr\">CUSTOM_EXCEPTIONS</span></div>\n        <h2 class=\"section-title\">Creating Custom Error Classes (extends Exception)</h2>\n        <p>In EZ, you can define your own domain-specific exception classes by inheriting from <code>Exception</code> (or any child error class). Custom error instances carry a <code>message</code> property and can be caught precisely in typed <code>catch (CustomErr e)</code> blocks.</p>\n\n        <div class=\"code-box\">\n          <div class=\"code-header\"><div class=\"code-title\"><span class=\"code-dot dot-green\"></span><span>custom_errors.ez</span></div><button class=\"copy-btn\" onclick=\"copyCode(this)\">Copy</button></div>\n          <pre><code><span class=\"cmt\"># 1. Define custom error by extending Exception</span>\n<span class=\"kw\">model</span> <span class=\"type\">ValidationError</span> <span class=\"kw\">extends</span> <span class=\"type\">Exception</span> {\n    <span class=\"kw\">init</span>(message, field = \"\") {\n        <span class=\"kw\">super</span>.init(message)\n        <span class=\"kw\">self</span>.message = message\n        <span class=\"kw\">self</span>.field = field\n    }\n}\n\n<span class=\"kw\">model</span> <span class=\"type\">DatabaseConnectionError</span> <span class=\"kw\">extends</span> <span class=\"type\">Exception</span> {\n    <span class=\"kw\">init</span>(message) {\n        <span class=\"kw\">super</span>.init(message)\n        <span class=\"kw\">self</span>.message = message\n    }\n}\n\n<span class=\"cmt\"># 2. Function throwing custom error</span>\n<span class=\"kw\">task</span> <span class=\"fn\">validateUsername</span>(name) {\n    <span class=\"kw\">when</span> len(name) < 3 {\n        <span class=\"kw\">throw</span> ValidationError(\"Username must be at least 3 characters\", \"username\")\n    }\n    <span class=\"kw\">give</span> true\n}\n\n<span class=\"cmt\"># 3. Catching custom error by type</span>\n<span class=\"kw\">try</span> {\n    validateUsername(\"al\")\n} <span class=\"kw\">catch</span> (<span class=\"type\">ValidationError</span> e) {\n    out `Validation Failed on field '{e.field}': {e.message}`\n} <span class=\"kw\">catch</span> (<span class=\"type\">Exception</span> e) {\n    out `General error: {e.message}`\n}</code></pre>\n        </div>"
+}

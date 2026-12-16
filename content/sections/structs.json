@@ -1,0 +1,14 @@
+{
+  "id": "structs",
+  "title": "Structs (struct, new, defaults)",
+  "category": "types-enums",
+  "order": 1,
+  "sidebar": true,
+  "toc_title": "Structs (new)",
+  "toc_order": 22,
+  "search_title": "Structs (struct, new, field defaults)",
+  "search_desc": "Packed memory structures with typed fields and new instantiation",
+  "search_order": 17,
+  "format": "html",
+  "body": "        <div class=\"op-rail\"><span class=\"op\">0x0D OP_STRUCT</span><span class=\"op-addr\">STRUCT_DECLARATION</span></div>\n        <h2 class=\"section-title\">Structs (Typed Memory Structures)</h2>\n        <p>Structs in EZ are declared with <code>struct Name { ... }</code> and instantiated using <code>new Name(...)</code>. Fields support default values and automatic type zero-initialization.</p>\n\n        <div class=\"code-box\">\n          <div class=\"code-header\"><div class=\"code-title\"><span class=\"code-dot dot-green\"></span><span>structs.ez</span></div><button class=\"copy-btn\" onclick=\"copyCode(this)\">Copy</button></div>\n          <pre><code><span class=\"cmt\"># Struct declaration with field types and defaults</span>\n<span class=\"kw\">struct</span> <span class=\"type\">Point</span> {\n    x: int = 0\n    y: int = 0\n}\n\n<span class=\"cmt\"># Instantiation using `new`</span>\np1 = <span class=\"kw\">new</span> Point()\nout p1.x <span class=\"cmt\"># 0</span>\nout p1.y <span class=\"cmt\"># 0</span>\n\np2 = <span class=\"kw\">new</span> Point(1920, 1080)\nout `Point coordinates: ({p2.x}, {p2.y})`\n\n<span class=\"cmt\"># Mutation</span>\np2.x = 2560\nout p2.x <span class=\"cmt\"># 2560</span>\n\n<span class=\"cmt\"># Nested structs &amp; helper tasks</span>\n<span class=\"kw\">struct</span> <span class=\"type\">Rect</span> {\n    origin: Point\n    width: int = 100\n    height: int = 50\n}\n\n<span class=\"kw\">task</span> <span class=\"fn\">area</span>(r: Rect) -&gt; int {\n    <span class=\"kw\">give</span> r.width * r.height\n}\n\nbox = <span class=\"kw\">new</span> Rect(<span class=\"kw\">new</span> Point(10, 20), 200, 80)\nout `Origin: ({box.origin.x}, {box.origin.y}), Area: {area(box)}`</code></pre>\n        </div>\n\n        <h2>Struct vs Model</h2>\n        <div class=\"table-wrap\">\n          <table>\n            <thead><tr><th>Feature</th><th><code>struct</code></th><th><code>model</code></th></tr></thead>\n            <tbody>\n              <tr><td>Instantiation</td><td><code>new Name(args...)</code></td><td><code>Name(args...)</code></td></tr>\n              <tr><td>Purpose</td><td>Lightweight typed data records with field defaults</td><td>Full OOP objects with <code>init</code>, methods, inheritance, interfaces</td></tr>\n              <tr><td>Inheritance / Operators</td><td>No inheritance; plain data fields</td><td>Supports <code>extends</code>, <code>implements</code>, operator overloading</td></tr>\n            </tbody>\n          </table>\n        </div>"
+}

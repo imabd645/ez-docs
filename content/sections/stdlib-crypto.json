@@ -1,0 +1,14 @@
+{
+  "id": "stdlib-crypto",
+  "title": "use \"crypto\" (Ciphers & Hashes)",
+  "category": "standard-library-tools",
+  "order": 3,
+  "sidebar": true,
+  "toc_title": "Crypto Module",
+  "toc_order": 42,
+  "search_title": "",
+  "search_desc": "",
+  "search_order": null,
+  "format": "html",
+  "body": "        <div class=\"op-rail\"><span class=\"op\">0x1F OP_CRYPTO</span><span class=\"op-addr\">CRYPTO_PACKAGE</span></div>\n        <h2 class=\"section-title\">use \"crypto\" (Hashes, HMAC, AES &amp; CSPRNG)</h2>\n        <p>Cryptographic hashing, HMAC, PBKDF2 key derivation, AES/RC4 encryption, Base64/Hex encoding, and CSPRNG tokens. Full package documentation: <a href=\"https://packages.ez-lang.site/packages/crypto\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);text-decoration:underline;\">packages.ez-lang.site/packages/crypto</a></p>\n        <div class=\"table-wrap\">\n          <table>\n            <thead><tr><th>Category</th><th><code>Crypto.*</code> Methods</th></tr></thead>\n            <tbody>\n              <tr><td>Hashing</td><td><code>sha256(data)</code>, <code>sha384(data)</code>, <code>sha512(data)</code>, <code>sha1(data)</code>, <code>md5(data)</code></td></tr>\n              <tr><td>HMAC &amp; KDF</td><td><code>hmacSha256(key, msg)</code>, <code>hmacSha512(key, msg)</code>, <code>pbkdf2(pw, salt, iters = 100000, keyLen = 32)</code></td></tr>\n              <tr><td>Encryption</td><td><code>encrypt(key, iv, plaintext)</code>, <code>decrypt(key, iv, ciphertext)</code>, <code>rc4Encrypt</code>, <code>rc4Decrypt</code></td></tr>\n              <tr><td>Random &amp; Encoding</td><td><code>randomBytes(n)</code>, <code>randomHex(n)</code>, <code>randomToken(n)</code>, <code>uuid()</code>, <code>base64Encode/Decode</code>, <code>hexEncode/Decode</code>, <code>timingSafeEqual(a, b)</code></td></tr>\n            </tbody>\n          </table>\n        </div>\n\n        <div class=\"code-box\">\n          <div class=\"code-header\"><div class=\"code-title\"><span class=\"code-dot dot-green\"></span><span>crypto_demo.ez</span></div><button class=\"copy-btn\" onclick=\"copyCode(this)\">Copy</button></div>\n          <pre><code><span class=\"kw\">use</span> <span class=\"str\">\"crypto\"</span>\n\nhash = Crypto.sha256(\"password123\")\nmac  = Crypto.hmacSha256(\"secret-key\", \"payload\")\ntok  = Crypto.randomToken(16)\nid   = Crypto.uuid()\nout `SHA-256: {hash}`\nout `HMAC: {mac}`\nout `Token: {tok}, UUID: {id}`</code></pre>\n        </div>"
+}

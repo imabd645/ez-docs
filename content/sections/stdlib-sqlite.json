@@ -1,0 +1,14 @@
+{
+  "id": "stdlib-sqlite",
+  "title": "use \"sqlite\" (Database)",
+  "category": "standard-library-tools",
+  "order": 1,
+  "sidebar": true,
+  "toc_title": "SQLite Module",
+  "toc_order": 41,
+  "search_title": "",
+  "search_desc": "",
+  "search_order": null,
+  "format": "html",
+  "body": "        <div class=\"op-rail\"><span class=\"op\">0x1E OP_SQL</span><span class=\"op-addr\">SQLITE_PACKAGE</span></div>\n        <h2 class=\"section-title\">use \"sqlite\" (Embedded SQLite3 Database)</h2>\n        <p>Full-featured SQLite3 database driver with prepared statements, parameter binding, transactions, WAL mode, and schema migrations. Full package documentation: <a href=\"https://packages.ez-lang.site/packages/sqlite\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);text-decoration:underline;\">packages.ez-lang.site/packages/sqlite</a></p>\n        <div class=\"table-wrap\">\n          <table>\n            <thead><tr><th>Symbol / Method</th><th>Description</th></tr></thead>\n            <tbody>\n              <tr><td><code>connect(path, options?)</code></td><td>Opens or creates a SQLite database (supports <code>{\"wal\": true}</code>, <code>\":memory:\"</code>).</td></tr>\n              <tr><td><code>with_db(path, fn, options?)</code></td><td>Opens a database, passes it to <code>fn(db)</code>, and closes it automatically on exit/error.</td></tr>\n              <tr><td><code>db.exec(sql, params?)</code> / <code>db.query(sql, params?)</code></td><td>Executes DDL/DML or returns rows as an array of dictionaries.</td></tr>\n              <tr><td><code>db.prepare(sql)</code> / <code>version()</code> / <code>backend()</code></td><td>Creates reusable <code>Statement</code> objects; inspects SQLite version and loaded DLL/shared library.</td></tr>\n            </tbody>\n          </table>\n        </div>\n\n        <div class=\"code-box\">\n          <div class=\"code-header\"><div class=\"code-title\"><span class=\"code-dot dot-green\"></span><span>sqlite_demo.ez</span></div><button class=\"copy-btn\" onclick=\"copyCode(this)\">Copy</button></div>\n          <pre><code><span class=\"kw\">use</span> <span class=\"str\">\"sqlite\"</span>\n\ndb = connect(\"app.db\", {\"wal\": true})\n\ndb.exec(\"\"\"\n    CREATE TABLE IF NOT EXISTS accounts (\n        id INTEGER PRIMARY KEY,\n        name TEXT,\n        balance REAL\n    );\n\"\"\")\n\ndb.exec(\"INSERT INTO accounts (name, balance) VALUES (?, ?)\", [\"Alice\", 250.0])\nrows = db.query(\"SELECT * FROM accounts WHERE name = ?\", [\"Alice\"])\n\nget row in rows {\n    out `Account #{row[\"id\"]}: {row[\"name\"]} - $\\${row[\"balance\"]}`\n}\ndb.close()</code></pre>\n        </div>"
+}

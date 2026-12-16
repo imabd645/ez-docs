@@ -1,0 +1,14 @@
+{
+  "id": "stdlib-os",
+  "title": "use \"os\" (Env, Path & Shell)",
+  "category": "standard-library-tools",
+  "order": 10,
+  "sidebar": true,
+  "toc_title": "",
+  "toc_order": null,
+  "search_title": "",
+  "search_desc": "",
+  "search_order": null,
+  "format": "html",
+  "body": "        <div class=\"op-rail\"><span class=\"op\">0x20G OP_STD</span><span class=\"op-addr\">STDLIB_OS</span></div>\n        <h2 class=\"section-title\">Standard Library: use \"os\"</h2>\n        <p>Cross-platform system utilities exposing environment variables, path manipulation, process execution, clipboard, shell helpers, and standard directories without shadowing the built-in <code>os()</code> function. <a href=\"https://packages.ez-lang.site/packages/os\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);text-decoration:underline;\">Full docs on packages.ez-lang.site →</a></p>\n        <div class=\"table-wrap\">\n          <table>\n            <thead><tr><th>Submodule</th><th>Description</th></tr></thead>\n            <tbody>\n              <tr><td><code>env</code> (<code>OSEnv</code>)</td><td>Read, set, and inspect environment variables.</td></tr>\n              <tr><td><code>path</code> (<code>OSPath</code>)</td><td>Cross-platform <code>join</code>, normalization, basename, dirname, and extension helpers.</td></tr>\n              <tr><td><code>dirs</code> (<code>OSDirs</code>)</td><td>Standard user/system directories (<code>home()</code>, temp, config, etc.).</td></tr>\n              <tr><td><code>process</code> / <code>shell</code> / <code>clipboard</code></td><td>Spawn child processes, run shell commands, and read/write the system clipboard.</td></tr>\n            </tbody>\n          </table>\n        </div>\n        <div class=\"code-box\">\n          <div class=\"code-header\"><div class=\"code-title\"><span class=\"code-dot dot-green\"></span><span>os_demo.ez</span></div><button class=\"copy-btn\" onclick=\"copyCode(this)\">Copy</button></div>\n          <pre><code><span class=\"kw\">use</span> <span class=\"str\">\"os\"</span> <span class=\"kw\">as</span> *\n\nout env.get(<span class=\"str\">\"PATH\"</span>)\nout path.join(<span class=\"str\">\"a\"</span>, <span class=\"str\">\"b\"</span>)\nout dirs.home()</code></pre>\n        </div>"
+}

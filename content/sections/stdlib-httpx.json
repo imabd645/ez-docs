@@ -1,0 +1,14 @@
+{
+  "id": "stdlib-httpx",
+  "title": "use \"httpx\" (HTTP Client)",
+  "category": "standard-library-tools",
+  "order": 6,
+  "sidebar": true,
+  "toc_title": "",
+  "toc_order": null,
+  "search_title": "",
+  "search_desc": "",
+  "search_order": null,
+  "format": "html",
+  "body": "        <div class=\"op-rail\"><span class=\"op\">0x20D OP_STD</span><span class=\"op-addr\">STDLIB_HTTPX</span></div>\n        <h2 class=\"section-title\">Standard Library: use \"httpx\"</h2>\n        <p>Full-featured HTTP client providing real status codes, response headers, all HTTP verbs, JSON helpers, and file downloads. <a href=\"https://packages.ez-lang.site/packages/httpx\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);text-decoration:underline;\">Full docs on packages.ez-lang.site →</a></p>\n        <div class=\"table-wrap\">\n          <table>\n            <thead><tr><th>Symbol</th><th>Description</th></tr></thead>\n            <tbody>\n              <tr><td><code>HTTP</code> / <code>Http()</code></td><td>Client with <code>get(url, opts?)</code>, <code>post(url, body, opts?)</code>, <code>put</code>, <code>patch</code>, <code>delete</code>, <code>send(method, url, opts?)</code>, <code>download(url, path)</code>.</td></tr>\n              <tr><td><code>Response</code></td><td>Fields: <code>status</code>, <code>headers</code>, <code>body</code>, <code>url</code>, <code>method</code>, <code>elapsedMs</code>, <code>ok</code>. Methods: <code>json()</code>, <code>raiseForStatus()</code>, <code>isRedirect()</code>, <code>isClientError()</code>, <code>isServerError()</code>.</td></tr>\n              <tr><td>Top-level helpers</td><td><code>getJson(url, opts?)</code>, <code>postJson(url, payload)</code>, <code>fetchUrl(url, opts?)</code>, <code>download(url, path)</code>, <code>statusText(code)</code>.</td></tr>\n            </tbody>\n          </table>\n        </div>\n        <div class=\"code-box\">\n          <div class=\"code-header\"><div class=\"code-title\"><span class=\"code-dot dot-green\"></span><span>httpx_demo.ez</span></div><button class=\"copy-btn\" onclick=\"copyCode(this)\">Copy</button></div>\n          <pre><code><span class=\"kw\">use</span> <span class=\"str\">\"httpx\"</span>\n\nr = HTTP.get(<span class=\"str\">\"https://api.example.com/users/1\"</span>)\n<span class=\"kw\">when</span> r.ok { out r.json() }\nr.raiseForStatus()</code></pre>\n        </div>"
+}
