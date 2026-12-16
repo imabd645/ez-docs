@@ -266,6 +266,7 @@ const tokens = {
   '{{site_name_attr}}': escAttr(site.site_name),
   '{{og_description_attr}}': escAttr(site.og_description),
   '{{og_locale_attr}}': escAttr(site.og_locale),
+  '{{og_image_attr}}': escAttr(site.og_image || `${String(site.canonical_url || '').replace(/\/$/, '')}/og-image.png`),
   '{{twitter_title_attr}}': escAttr(site.twitter_title),
   '{{twitter_description_attr}}': escAttr(site.twitter_description),
   '{{jsonld}}': jsonldStr,

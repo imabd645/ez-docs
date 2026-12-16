@@ -72,5 +72,6 @@
     "https://iamabd.site"
   ],
   "software_description": "A modern scripting language with a bytecode VM, native Windows GUI, SQLite, async/await and single-file .exe bundler.",
-  "license": "https://opensource.org/licenses/MIT"
+  "license": "https://opensource.org/licenses/MIT",
+  "og_image": "https://docs.ez-lang.site/og-image.png"
 }

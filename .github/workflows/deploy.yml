@@ -36,7 +36,7 @@ jobs:
       - name: Stage publishable files
         run: |
           mkdir -p _site/content
-          cp index.html CNAME robots.txt sitemap.xml _site/
+          cp index.html CNAME robots.txt sitemap.xml og-image.png _site/
           cp -r admin _site/
           if [ -d content/uploads ]; then cp -r content/uploads _site/content/; fi
 
