@@ -887,7 +887,25 @@ ez --watch main.ez   <span class="cmt"># or ez -w main.ez</span>
 ez main.ez arg1 arg2 --flag</code></pre>
         </div>
 
-        <h2>2. Standalone Windows Executable Bundler</h2>
+        <h2>2. Package Installation: Global vs Local</h2>
+        <p>The built-in package manager installs packages either globally into <code>&lt;ez&gt;/lib/</code> or locally into the app's <code>./lib/</code>. Local libraries are searched before the global one, so each app can use its own package versions.</p>
+        <div class="code-box">
+          <div class="code-header"><div class="code-title"><span class="code-dot dot-yellow"></span><span>cmd / powershell</span></div><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code><span class="cmt"># Global install (shared by all apps using this interpreter)</span>
+ez install crypto
+
+<span class="cmt"># Project-local install into ./lib (takes priority for this app only)</span>
+ez install crypto --local
+
+<span class="cmt"># Install all package.ez dependencies locally</span>
+ez install --local
+
+<span class="cmt"># List or remove local packages</span>
+ez list --local
+ez uninstall --local crypto</code></pre>
+        </div>
+
+        <h2>3. Standalone Windows Executable Bundler</h2>
         <p>EZ has a built-in bundler that packs any <code>.ez</code> script, its standard library, and dependencies into a self-extracting single standalone Windows <code>.exe</code>.</p>
         <div class="code-box">
           <div class="code-header"><div class="code-title"><span class="code-dot dot-yellow"></span><span>cmd / powershell</span></div><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
@@ -901,7 +919,7 @@ ez bundle main.ez DesktopApp.exe --gui
 ez bundle main.ez DesktopApp.exe --gui --icon app.ico</code></pre>
         </div>
 
-        <h2>3. Bytecode Compilation & Disassembly</h2>
+        <h2>4. Bytecode Compilation & Disassembly</h2>
         <div class="code-box">
           <div class="code-header"><div class="code-title"><span class="code-dot dot-yellow"></span><span>cmd / powershell</span></div><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
           <pre><code><span class="cmt"># Trace virtual machine bytecode execution step-by-step</span>
@@ -922,7 +940,7 @@ ez explain TypeError
 ez doctor</code></pre>
         </div>
 
-        <h2>4. Capability Sandbox & Security Options</h2>
+        <h2>5. Capability Sandbox & Security Options</h2>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Option Flag</th><th>Description</th></tr></thead>
@@ -4957,6 +4975,7 @@ ez --trace main.ez</code></pre>
         <div class="op-rail"><span class="op">0x23B OP_PKG</span><span class="op-addr">PACKAGES_AND_SECURITY</span></div>
         <h2 class="section-title">Package Manager, Security Registry & Sandbox</h2>
         <p>EZ features an integrated, production-ready package management ecosystem and capability-based security sandbox built directly into the CLI. It provides zero-dependency dependency resolution, package publishing, static permission auditing, and fine-grained capability isolation.</p>
+        <p>Packages can be installed globally next to the interpreter or locally inside each app's <code>lib/</code> folder. Local packages always take priority, so two apps can depend on two different versions of the same package without conflicts.</p>
 
         <h2>1. Package Initialization & Manifest (<code>package.ez</code>)</h2>
         <p>To initialize a new package in the current directory, run <code>ez init &lt;name&gt;</code>. This scaffolds a standard <code>package.ez</code> manifest file:</p>
@@ -4987,27 +5006,50 @@ ez init web-router</code></pre>
         </div>
 
         <h2>2. Dependency Installation & Resolution</h2>
-        <p>Manage project dependencies locally inside the <code>ez_modules/</code> directory with semantic versioning support:</p>
+        <p>By default, packages install into the global library beside the interpreter executable (<code>&lt;ez&gt;/lib/</code>). Pass <code>--local</code> (or <code>-L</code>) to install into the current project's <code>./lib/</code> instead. The project-local library is searched first, so it can pin a different package version for one app while other apps keep using the global version.</p>
+
+        <p><strong>Resolution order for <code>use "name"</code>:</strong></p>
+        <ol>
+          <li>Relative to the importing file</li>
+          <li>Current project <code>./lib/</code> (current working directory)</li>
+          <li>App directory <code>&lt;script-dir&gt;/lib/</code></li>
+          <li>Global interpreter library <code>&lt;ez&gt;/lib/</code></li>
+        </ol>
 
         <div class="code-box">
           <div class="code-header"><div class="code-title"><span class="code-dot dot-yellow"></span><span>cmd / powershell</span></div><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-          <pre><code><span class="cmt"># 1. Install all dependencies declared in package.ez</span>
+          <pre><code><span class="cmt"># 1. Install all dependencies from package.ez into the global &lt;ez&gt;/lib</span>
 ez install
 
-<span class="cmt"># 2. Install a specific package and record in manifest</span>
+<span class="cmt"># 2. Install dependencies locally into this app's ./lib (shadows global versions)</span>
+ez install --local
+
+<span class="cmt"># 3. Install a specific package and record it in package.ez</span>
 ez install http_router
 
-<span class="cmt"># 3. Install a pinned specific version</span>
-ez install http_router@1.2.4
+<span class="cmt"># 4. Install a pinned version locally for this app</span>
+ez install http_router@1.2.4 --local
 
-<span class="cmt"># 4. Force re-download and overwrite cached package files</span>
+<span class="cmt"># 5. Force re-download and overwrite the installed package</span>
 ez install --force
 
-<span class="cmt"># 5. Uninstall a package</span>
+<span class="cmt"># 6. Uninstall a package (use --local for ./lib)</span>
 ez uninstall http_router
+ez uninstall --local http_router
 
-<span class="cmt"># 6. List all installed packages in current workspace</span>
-ez list</code></pre>
+<span class="cmt"># 7. List global packages, or project-local packages with --local</span>
+ez list
+ez list --local</code></pre>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Command</th><th>Install location</th><th>Lockfile</th></tr></thead>
+            <tbody>
+              <tr><td><code>ez install &lt;pkg&gt;</code></td><td>Global <code>&lt;ez&gt;/lib/</code></td><td><code>&lt;ez&gt;/lib/ez.lock</code></td></tr>
+              <tr><td><code>ez install &lt;pkg&gt; --local</code></td><td>Project <code>./lib/</code></td><td><code>./lib/ez.lock</code></td></tr>
+            </tbody>
+          </table>
         </div>
 
         <h2>3. Registry Search & Inspection</h2>
