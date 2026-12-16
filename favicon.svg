@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="16" y="16" width="480" height="480" rx="110" fill="#13203A" stroke="#5B93FF" stroke-width="18"/>
+  <text x="256" y="340" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="800" font-size="270" letter-spacing="-8"><tspan fill="#5B93FF">E</tspan><tspan fill="#FFFFFF">Z</tspan></text>
+  <rect x="150" y="392" width="212" height="28" rx="14" fill="#2DD4BF"/>
+</svg>
